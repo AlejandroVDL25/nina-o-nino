@@ -48,10 +48,10 @@ function pinta(ahora) {
   for (const p of ps) { p.vy += 620 * dt; p.vx *= 1 - 1.5 * dt; p.vy *= 1 - 1.1 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.g += p.w * dt; cx.save(); cx.globalAlpha = Math.min(1, (p.d - p.t) * 2.5); cx.translate(p.x, p.y); cx.rotate(p.g); cx.fillStyle = p.c; if (p.r) cx.fillRect(-p.s / 2, -p.s / 2 * Math.cos(p.g * 1.7), p.s, p.s * Math.cos(p.g * 1.7)); else { cx.beginPath(); cx.arc(0, 0, p.s / 2, 0, 7); cx.fill(); } cx.restore(); }
   if (ps.length) requestAnimationFrame(pinta); else { fxOn = false; cx.clearRect(0, 0, innerWidth, innerHeight); }
 }
-const TONOS = { 'niña': ['#efa48d', '#f7cdbd', '#fffaf1', '#e0785c', '#e9c98f'], 'niño': ['#8dbbd4', '#c3deea', '#fffaf1', '#4f8fb0', '#e9c98f'] };
+const TONOS = { 'niña': ['#f59dbf', '#fbd0e0', '#fffafc', '#e2658f', '#f3d49a'], 'niño': ['#85bdf0', '#cde5fa', '#fffafc', '#4590d6', '#f3d49a'] };
 
 // ---------- el corazón del osito late ----------
-const FR = [0, 1, 2, 3].map(i => { const m = new Image(); m.src = `img/oso${i}.webp`; return m; });
+const FR = [0, 1, 2, 3].map(i => { const m = new Image(); m.src = `img/oso${i}.webp?v=3`; return m; });
 if (!quieto) { let k = 0; const s = [0, 2, 3, 2, 1, 0, 1, 0, 0, 0]; setInterval(() => { k = (k + 1) % s.length; for (const o of todos('.late')) if (o.offsetParent) o.src = FR[s[k]].src; }, 95); }
 
 // ---------- pantallas ----------
@@ -75,19 +75,20 @@ $('f-inicio').onsubmit = e => { e.preventDefault(); const n = $('nombre').value.
 $('b-miboleto').onclick = () => ir('boleto');
 
 // ---------- pistas de la abuela ----------
-const L = 'fill="none" stroke="#3a2f28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
+const L = 'fill="none" stroke="#332f4b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
 const dib = x => `<svg viewBox="0 0 120 100" aria-hidden="true">${x}</svg>`;
+const CORAZON = `<path d="M60 92C18 64 12 42 22 27c9-13 29-12 38 5z" fill="#f7a9c4"/><path d="M60 92V32c9-17 29-18 38-5 10 15 4 37-38 65z" fill="#97caf3"/><path d="M60 92C18 64 12 42 22 27c9-13 29-12 38 5 9-17 29-18 38-5 10 15 4 37-38 65z" ${L}/>`;
 const D = {
-  dulce: dib(`<path d="M34 52h52l-8 38H42z" fill="#efb8a4"/><path d="M48 52l4 38M60 52v38M72 52l-4 38" ${L} stroke-width="3" opacity=".35"/><path d="M28 52c-4-14 8-20 14-19 2-14 32-16 36-2 12-2 20 12 14 21z" fill="#fff3df"/><path d="M34 52h52l-8 38H42zM28 52c-4-14 8-20 14-19 2-14 32-16 36-2 12-2 20 12 14 21z" ${L}/><circle cx="60" cy="15" r="7" fill="#d9654b"/>`),
-  salado: dib(`<circle cx="50" cy="54" r="34" fill="#b9cf8a"/><circle cx="50" cy="54" r="26" fill="#eef4cf"/><path d="M50 54V28M50 54l22-13M50 54l22 13M50 54v26M50 54L28 67M50 54L28 41" ${L} stroke="#9fb86c" stroke-width="5"/><circle cx="50" cy="54" r="34" ${L}/><path d="M92 26l6 10-6 10-6-10zM102 60l5 8-5 8-5-8z" fill="#fff" stroke="#3a2f28" stroke-width="3" stroke-linejoin="round"/>`),
+  dulce: dib(`<path d="M34 52h52l-8 38H42z" fill="#f9b6cb"/><path d="M48 52l4 38M60 52v38M72 52l-4 38" ${L} stroke-width="3" opacity=".35"/><path d="M28 52c-4-14 8-20 14-19 2-14 32-16 36-2 12-2 20 12 14 21z" fill="#fff3df"/><path d="M34 52h52l-8 38H42zM28 52c-4-14 8-20 14-19 2-14 32-16 36-2 12-2 20 12 14 21z" ${L}/><circle cx="60" cy="15" r="7" fill="#e2658f"/>`),
+  salado: dib(`<circle cx="50" cy="54" r="34" fill="#b9cf8a"/><circle cx="50" cy="54" r="26" fill="#eef4cf"/><path d="M50 54V28M50 54l22-13M50 54l22 13M50 54v26M50 54L28 67M50 54L28 41" ${L} stroke="#9fb86c" stroke-width="5"/><circle cx="50" cy="54" r="34" ${L}/><path d="M92 26l6 10-6 10-6-10zM102 60l5 8-5 8-5-8z" fill="#bcdcf7" stroke="#332f4b" stroke-width="3" stroke-linejoin="round"/>`),
   migajon: dib(`<path d="M24 62c-8-22 14-38 36-38s44 16 36 38c-3 12-14 18-36 18s-33-6-36-18z" fill="#fff6e2"/><path d="M42 48q6-6 12 0M66 42q6-5 10 1M50 64q7-6 13 0M74 60q5-4 9 0" ${L} stroke="#d9bd8c"/><path d="M24 62c-8-22 14-38 36-38s44 16 36 38c-3 12-14 18-36 18s-33-6-36-18z" ${L}/>`),
   orilla: dib(`<path d="M12 60c2-20 24-34 48-34s46 14 48 34c1 14-20 22-48 22S11 74 12 60z" fill="#d9a05c"/><path d="M28 50q30-22 64 0q-30 12-64 0z" fill="#f3d6a0"/><path d="M12 60c2-20 24-34 48-34s46 14 48 34c1 14-20 22-48 22S11 74 12 60zM28 50q30-22 64 0q-30 12-64 0z" ${L}/>`),
-  redonda: dib(`<path d="M46 32c-9-24 37-24 28 0" fill="#7a4e32" ${L}/><path d="M50 36h20c10 2 13 10 14 18 10 16 0 38-24 38S26 70 36 54c1-8 4-16 14-18z" fill="#f1dcc0" ${L}/><circle cx="60" cy="20" r="11" fill="#e5b48d" ${L}/><path d="M49 18c4-9 18-9 22 0" fill="#7a4e32" ${L}/><path d="M37 60c-4 12 6 18 15 15M83 60c4 12-6 18-15 15" ${L}/><path d="M60 72c-5-4-7-7-4-9q3-1 4 2 1-3 4-2c3 2 1 5-4 9z" fill="#d9654b"/>`),
-  picuda: dib(`<circle cx="37" cy="19" r="8" fill="#7a4e32" ${L}/><path d="M43 36c-9 12-11 36-4 54h27c0-5 2-8 6-9 13-3 23-8 23-16 0-7-11-11-21-15-6-3-7-9-12-13-5-4-13-4-19-1z" fill="#f1dcc0" ${L}/><circle cx="53" cy="21" r="12" fill="#e5b48d" ${L}/><path d="M43 27c-7-17 13-24 21-12-9 0-15 3-16 11z" fill="#7a4e32" ${L}/><path d="M49 50c-2 14 7 20 22 19" ${L}/><path d="M83 69c-5-4-7-7-4-9q3-1 4 2 1-3 4-2c3 2 1 5-4 9z" fill="#d9654b"/>`),
-  rapido: dib(`<path d="M60 92C18 64 12 42 22 27c9-13 29-12 38 5 9-17 29-18 38-5 10 15 4 37-38 65z" fill="#e58a76" ${L}/><path d="M27 50h9l5-13 8 27 9-35 9 35 7-21 5 7h13" ${L} stroke="#fff"/><path d="M9 28q-6 14 1 28M111 28q6 14-1 28" ${L} stroke-width="3.500"/>`),
-  calma: dib(`<path d="M60 92C18 64 12 42 22 27c9-13 29-12 38 5 9-17 29-18 38-5 10 15 4 37-38 65z" fill="#e58a76" ${L}/><path d="M29 48c9 0 10-9 17-9s8 17 15 17 8-10 15-10 8 4 14 4" ${L} stroke="#fff"/>`),
-  panza: dib(`<circle cx="60" cy="17" r="13" fill="#e5b48d"/><path d="M42 34h30c30 8 30 48 6 54H42z" fill="#a8ad91"/><circle cx="60" cy="17" r="13" ${L}/><path d="M42 34h30c30 8 30 48 6 54H42zM50 54c10 14 24 12 34 4" ${L}/>`),
-  igual: dib(`<circle cx="60" cy="17" r="13" fill="#e5b48d"/><path d="M42 34h36v54H42z" fill="#a8ad91"/><circle cx="60" cy="17" r="13" ${L}/><path d="M42 34h36v54H42zM50 60h20" ${L}/>`)
+  redonda: dib(`<path d="M46 32c-9-24 37-24 28 0" fill="#7a4e32" ${L}/><path d="M50 36h20c10 2 13 10 14 18 10 16 0 38-24 38S26 70 36 54c1-8 4-16 14-18z" fill="#fbcddb" ${L}/><circle cx="60" cy="20" r="11" fill="#e5b48d" ${L}/><path d="M49 18c4-9 18-9 22 0" fill="#7a4e32" ${L}/><path d="M37 60c-4 12 6 18 15 15M83 60c4 12-6 18-15 15" ${L}/><path d="M60 72c-5-4-7-7-4-9q3-1 4 2 1-3 4-2c3 2 1 5-4 9z" fill="#d94f7f"/>`),
+  picuda: dib(`<circle cx="37" cy="19" r="8" fill="#7a4e32" ${L}/><path d="M43 36c-9 12-11 36-4 54h27c0-5 2-8 6-9 13-3 23-8 23-16 0-7-11-11-21-15-6-3-7-9-12-13-5-4-13-4-19-1z" fill="#fbcddb" ${L}/><circle cx="53" cy="21" r="12" fill="#e5b48d" ${L}/><path d="M43 27c-7-17 13-24 21-12-9 0-15 3-16 11z" fill="#7a4e32" ${L}/><path d="M49 50c-2 14 7 20 22 19" ${L}/><path d="M83 69c-5-4-7-7-4-9q3-1 4 2 1-3 4-2c3 2 1 5-4 9z" fill="#d94f7f"/>`),
+  rapido: dib(`${CORAZON}<path d="M27 50h9l5-13 8 27 9-35 9 35 7-21 5 7h13" ${L} stroke="#fff"/><path d="M9 28q-6 14 1 28M111 28q6 14-1 28" ${L} stroke-width="3.500"/>`),
+  calma: dib(`${CORAZON}<path d="M29 48c9 0 10-9 17-9s8 17 15 17 8-10 15-10 8 4 14 4" ${L} stroke="#fff"/>`),
+  panza: dib(`<circle cx="60" cy="17" r="13" fill="#e5b48d"/><path d="M42 34h30c30 8 30 48 6 54H42z" fill="#a3cff3"/><circle cx="60" cy="17" r="13" ${L}/><path d="M42 34h30c30 8 30 48 6 54H42zM50 54c10 14 24 12 34 4" ${L}/>`),
+  igual: dib(`<circle cx="60" cy="17" r="13" fill="#e5b48d"/><path d="M42 34h36v54H42z" fill="#a3cff3"/><circle cx="60" cy="17" r="13" ${L}/><path d="M42 34h36v54H42zM50 60h20" ${L}/>`)
 };
 const PISTAS = [
   ['¿Qué se le antoja más a mamá?', 'Algo dulce', 'dulce', 'Algo salado o ácido', 'salado'],
@@ -111,8 +112,8 @@ $('opciones').onclick = e => {
 function duelo(el, a, o) { const t = a + o, p = t ? a / t * 100 : 50; el.innerHTML = `<i class="a" style="width:${p}%">${p > 14 ? 'Niña' : ''}</i><i class="o">${p < 86 ? 'Niño' : ''}</i>`; el.setAttribute('role', 'img'); el.setAttribute('aria-label', `Niña ${a}, niño ${o}`); }
 
 // ---------- revienta globos ----------
-const TIPOS = { grande: { v: 5, w: [104, 128], s: [95, 135], i: ['crema', 'arena', 'salvia', 'durazno', 'azul'] }, chico: { v: 10, w: [66, 80], s: [150, 215], i: ['salvia', 'durazno', 'azul', 'crema'] }, oro: { v: 25, w: [62, 70], s: [215, 275], i: ['oro'] } };
-const COLOR = { crema: '#fbf3e4', arena: '#e2c8a2', salvia: '#b4c1a5', durazno: '#efb8a4', azul: '#9cc4d8', oro: '#e0b75e' };
+const TIPOS = { grande: { v: 5, w: [104, 128], s: [95, 135], i: ['crema', 'rosa', 'azul', 'rosita', 'celeste'] }, chico: { v: 10, w: [66, 80], s: [150, 215], i: ['rosa', 'azul', 'rosita', 'celeste'] }, oro: { v: 25, w: [62, 70], s: [215, 275], i: ['oro'] } };
+const COLOR = { crema: '#fff7f9', rosa: '#f59dbf', rosita: '#fbd0e0', azul: '#85bdf0', celeste: '#cde5fa', oro: '#ecc57c' };
 let gl = null;
 function pararGlobos() { if (gl) { cancelAnimationFrame(gl.raf); gl = null; $('cielo').textContent = ''; } }
 function empezarGlobos() {
@@ -123,7 +124,7 @@ function cuadro(ahora) {
   $('seg').textContent = Math.ceil(queda); $('tiempo').style.transform = `scaleX(${queda / SEGUNDOS})`;
   gl.sig -= dt;
   if (gl.sig <= 0 && queda > .8) {
-    gl.sig = (.46 - .2 * gl.t / SEGUNDOS) * Math.max(.45, Math.min(1, 460 / W)); const r = Math.random(), k = r < .1 ? 'oro' : r < .46 ? 'chico' : 'grande', T = TIPOS[k], w = azar(...T.w), c = T.i[Math.random() * T.i.length | 0], im = new Image(); im.src = `img/g-${c}.webp`; im.alt = ''; im.style.width = w + 'px'; $('cielo').append(im);
+    gl.sig = (.46 - .2 * gl.t / SEGUNDOS) * Math.max(.45, Math.min(1, 460 / W)); const r = Math.random(), k = r < .1 ? 'oro' : r < .46 ? 'chico' : 'grande', T = TIPOS[k], w = azar(...T.w), c = T.i[Math.random() * T.i.length | 0], im = new Image(); im.src = `img/g-${c}.webp?v=3`; im.alt = ''; im.style.width = w + 'px'; $('cielo').append(im);
     gl.b.push({ im, k, c, w, h: w * 1.175, x: azar(6, Math.max(8, W - w - 6)), y: H + 10, s: azar(...T.s) * (H / 760) * (1 + .25 * gl.t / SEGUNDOS), f: azar(0, 6), a: azar(8, 24) });
   }
   for (const b of gl.b) { b.y -= b.s * dt; b.px = b.x + Math.sin(gl.t * 1.7 + b.f) * b.a; b.im.style.transform = `translate(${b.px}px,${b.y}px) rotate(${Math.sin(gl.t * 1.7 + b.f) * 5}deg)`; }
@@ -133,7 +134,7 @@ function cuadro(ahora) {
 $('globos').addEventListener('pointerdown', e => {
   if (!gl || e.target.closest('button')) return; const x = e.clientX, y = e.clientY;
   for (let i = gl.b.length - 1; i >= 0; i--) { const b = gl.b[i], dx = (x - b.px - b.w / 2) / (b.w / 2 + 9), dy = (y - b.y - b.h * .46) / (b.h / 2 + 9);
-    if (dx * dx + dy * dy < 1) { const v = TIPOS[b.k].v; gl.pts += v; gl.n++; if (b.k === 'oro') gl.oro++; $('puntos').textContent = gl.pts; b.im.remove(); gl.b.splice(i, 1); lanza(b.px + b.w / 2, b.y + b.h * .46, [COLOR[b.c], '#fffaf1'], b.k === 'oro' ? 22 : 12, 300, .55); pop(b.k === 'grande' ? .8 : b.k === 'chico' ? 1.2 : 1.6); if (b.k === 'oro') campanas([1047, 1319]); break; } }
+    if (dx * dx + dy * dy < 1) { const v = TIPOS[b.k].v; gl.pts += v; gl.n++; if (b.k === 'oro') gl.oro++; $('puntos').textContent = gl.pts; b.im.remove(); gl.b.splice(i, 1); lanza(b.px + b.w / 2, b.y + b.h * .46, [COLOR[b.c], '#fffafc'], b.k === 'oro' ? 22 : 12, 300, .55); pop(b.k === 'grande' ? .8 : b.k === 'chico' ? 1.2 : 1.6); if (b.k === 'oro') campanas([1047, 1319]); break; } }
 });
 function finGlobos() {
   const { pts, n, oro } = gl; pararGlobos(); const mejor = Math.max(pts, mem.yo.puntos || 0), rec = pts >= mejor; mem.yo.puntos = mejor; guarda(); if (mem.yo.voto && rec) manda();
@@ -158,7 +159,7 @@ const dia = f => { if (!/^\d{4}-\d\d-\d\d$/.test(f || '')) return ''; const [a, 
 const textoVoto = () => { const y = mem.yo, l = ['🧸 Mi predicción para el bebé', `Soy: ${y.nombre || 'Invitado'}`, `Creo que será: ${(y.voto || '').toUpperCase()}`]; if (dia(y.fecha)) l.push(`Nacerá: ${dia(y.fecha)}`); if (y.peso) l.push(`Pesará: ${y.peso} kg`); l.push(`Puntos: ${y.puntos || 0}`); if (y.mensaje) l.push(`Mensaje: ${y.mensaje}`); l.push('', `¿Y tú qué crees? ${enlace()}`); return l.join('\n'); };
 function pintaBoleto() {
   const y = mem.yo; if (!y.voto) return ir('voto'); const t = $('ticket'); t.className = 'boleto' + (y.voto === 'niño' ? ' o' : '');
-  t.innerHTML = `<header>Creo que será<strong>${y.voto === 'niña' ? 'Niña' : 'Niño'}</strong></header><img src="img/barco.webp" alt=""><dl><div class="todo"><dt>Boleto de</dt><dd>${esc(y.nombre || 'Invitado')}</dd></div><div><dt>Puntos</dt><dd>${esc(y.puntos || 0)}</dd></div><div><dt>Nacerá</dt><dd>${esc(dia(y.fecha) || 'Sin fecha')}</dd></div>${y.peso ? `<div><dt>Pesará</dt><dd>${esc(y.peso)} kg</dd></div>` : ''}${y.mensaje ? `<div class="todo"><dt>Mensaje para el bebé</dt><dd>${esc(y.mensaje)}</dd></div>` : ''}</dl>`;
+  t.innerHTML = `<header>Creo que será<strong>${y.voto === 'niña' ? 'Niña' : 'Niño'}</strong></header><img src="img/barco.webp?v=3" alt=""><dl><div class="todo"><dt>Boleto de</dt><dd>${esc(y.nombre || 'Invitado')}</dd></div><div><dt>Puntos</dt><dd>${esc(y.puntos || 0)}</dd></div><div><dt>Nacerá</dt><dd>${esc(dia(y.fecha) || 'Sin fecha')}</dd></div>${y.peso ? `<div><dt>Pesará</dt><dd>${esc(y.peso)} kg</dd></div>` : ''}${y.mensaje ? `<div class="todo"><dt>Mensaje para el bebé</dt><dd>${esc(y.mensaje)}</dd></div>` : ''}</dl>`;
   $('b-whats').href = whats(textoVoto()); pintaEnvio();
 }
 $('b-otra').onclick = () => { mem.yo = {}; guarda(); for (const i of ['nombre', 'fecha', 'mensaje']) $(i).value = ''; tocoPeso = false; $('peso-v').textContent = 'Mueve la barra'; ir('inicio'); $('nombre').focus(); };
@@ -265,7 +266,7 @@ function explota() {
   $('inflar').hidden = true; $('final').hidden = false; $('revela').classList.add(sexo === 'niña' ? 'a' : 'o'); $('sera').textContent = `¡Es ${sexo}!`; $('sera').focus({ preventScroll: true });
   const yo = mem.yo; $('atino').textContent = !yo.voto ? 'Ya te esperamos con todo el amor.' : yo.voto === sexo ? `¡Le atinaste, ${yo.nombre || 'invitado'}!` : `${yo.nombre || 'Invitado'}, esta vez la sorpresa ganó.`;
   $('b-noticia').hidden = $('b-ganadores').hidden = R.ensayo; $('b-noticia').href = whats(`🧸 ¡Es ${sexo}! Ya sabemos quién viene en camino.`);
-  if (!quieto) $('lluvia').innerHTML = Array.from({ length: 11 }, (_, i) => { const d = azar(7, 13); return `<img src="img/globo-${sexo === 'niña' ? 'nina' : 'nino'}.webp" alt="" style="left:${i * 9 + azar(-4, 2)}%;width:${azar(54, 112)}px;animation-duration:${d}s;animation-delay:-${azar(0, d)}s;opacity:.92">`; }).join('');
+  if (!quieto) $('lluvia').innerHTML = Array.from({ length: 11 }, (_, i) => { const d = azar(7, 13); return `<img src="img/globo-${sexo === 'niña' ? 'nina' : 'nino'}.webp?v=3" alt="" style="left:${i * 9 + azar(-4, 2)}%;width:${azar(54, 112)}px;animation-duration:${d}s;animation-delay:-${azar(0, d)}s;opacity:.92">`; }).join('');
 }
 $('b-repetir').onclick = () => revelar(R.sexo, R.ensayo);
 

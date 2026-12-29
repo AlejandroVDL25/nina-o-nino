@@ -6,48 +6,49 @@
 <title>¿Niña o niño?</title>
 <meta name="description" content="Juega, vota y descubre con nosotros quién viene en camino.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#c3e1ea">
+<meta name="theme-color" content="#bcd9f5">
 <meta property="og:title" content="¿Niña o niño?">
 <meta property="og:description" content="Viene un bebé en camino. Juega, vota y descubre con nosotros quién es.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="__SITIO__/img/portada.jpg">
+<meta property="og:image" content="__SITIO__/img/portada.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="icon" href="img/globo-sorpresa.webp">
+<link rel="icon" href="img/globo-sorpresa.webp?v=3">
 <style>
 @font-face{font-family:Fredoka;font-weight:400;font-display:swap;src:url(letras/fredoka-latin-400-normal.woff2)}
 @font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(letras/fredoka-latin-600-normal.woff2)}
 @font-face{font-family:Caveat;font-weight:700;font-display:swap;src:url(letras/caveat-latin-700-normal.woff2)}
-:root{--tinta:#3a2f28;--papel:#fffaf1;--arena:#eadcc6;--mar:#17616b;--nina:#efa48d;--nina2:#9c3f27;--nino:#8dbbd4;--nino2:#1d5674;--salvia:#dfe6d5;--linea:#dccbb0}
+:root{--tinta:#332f4b;--papel:#fffafc;--mar:#5b4a8a;--nina:#f7a9c4;--nina2:#b02f63;--nino:#97caf3;--nino2:#1f5f9b;--lila:#efe7f8;--linea:#ddd3e8;--suave:#5e5772;--mitad:linear-gradient(100deg,#b8376c,#7a4a94 50%,#1f68ab);--mitadc:linear-gradient(100deg,var(--nina),#e9d9f2 50%,var(--nino))}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;color:var(--tinta);background:#c3e1ea;color-scheme:light;font:400 17px/1.5 Fredoka,"Trebuchet MS",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--tinta);background:#d9d8ef;color-scheme:light;font:400 17px/1.5 Fredoka,"Trebuchet MS",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
 h1,h2,p{margin:0}h1,h2{font-weight:600;line-height:1.05;text-wrap:balance}h1{font-size:clamp(42px,12vw,68px)}h2{font-size:clamp(28px,7.4vw,40px)}
 button,input,textarea,select{font:inherit;color:inherit}button,.boton{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--mar);outline-offset:3px}
 [hidden]{display:none!important}
 .fondo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.boton{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:12px 20px;border:0;border-radius:999px;background:var(--mar);color:#fff;font-weight:600;font-size:19px;text-decoration:none;text-align:center;box-shadow:0 5px 0 #0d434b}
-.boton:active{transform:translateY(4px);box-shadow:0 1px 0 #0d434b}.boton:disabled{background:#b9b1a4;box-shadow:0 5px 0 #978f82;cursor:default}
-.boton.claro{background:var(--papel);color:var(--mar);box-shadow:0 0 0 2px var(--mar) inset}
+.boton{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:12px 20px;border:0;border-radius:999px;background:var(--mitad);color:#fff;font-weight:600;font-size:19px;text-decoration:none;text-align:center;box-shadow:0 5px 0 #4a3a74}
+.boton:active{transform:translateY(4px);box-shadow:0 1px 0 #4a3a74}.boton:disabled{background:#b3adc0;box-shadow:0 5px 0 #8f889f;cursor:default}
+.boton.claro{border:2px solid transparent;background:linear-gradient(var(--papel),var(--papel)) padding-box,var(--mitad) border-box;color:var(--mar);box-shadow:none}
 .liga{border:0;background:none;color:var(--mar);font-weight:600;min-height:44px;padding:8px 12px;text-decoration:underline;text-underline-offset:4px}
 input,textarea,select{width:100%;min-height:52px;padding:12px 16px;border:2px solid var(--linea);border-radius:16px;background:#fff;font-size:18px}
 textarea{resize:vertical;line-height:1.4}label{display:block;font-weight:600}label>span{display:block;margin-bottom:6px}
 .pantalla{position:fixed;inset:0;overflow-y:auto;display:grid;align-content:start;justify-items:center;padding:calc(clamp(128px,20vh,190px) + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .columna{width:100%;max-width:460px;display:grid;gap:16px}
-.tarjeta{background:var(--papel);border-radius:22px;padding:22px;box-shadow:0 16px 34px rgba(58,47,40,.22);display:grid;gap:14px}
-.nota{font-size:15px;color:#63554a}.centro{text-align:center}.error{color:var(--nina2);font-weight:600}
+.tarjeta{background:var(--papel);border-radius:22px;padding:22px;box-shadow:0 16px 34px rgba(51,47,75,.22);display:grid;gap:14px}
+.tarjeta:not(.sentado){background:var(--mitadc) top/100% 6px no-repeat,var(--papel);overflow:hidden}
+.nota{font-size:15px;color:var(--suave)}.centro{text-align:center}.error{color:var(--nina2);font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<noscript><p style="position:fixed;z-index:20;inset:auto 16px 16px;background:#fffaf1;padding:16px;border-radius:16px">Este juego necesita JavaScript activado en el navegador.</p></noscript>
-<img class="fondo" src="img/playa.jpg" alt="">
+<noscript><p style="position:fixed;z-index:20;inset:auto 16px 16px;background:#fffafc;padding:16px;border-radius:16px">Este juego necesita JavaScript activado en el navegador.</p></noscript>
+<img class="fondo" src="img/playa.jpg?v=3" alt="">
 
 <style>
-.guirnalda{position:fixed;z-index:3;left:0;right:0;top:0;height:clamp(118px,18vh,176px);background:url(img/guirnalda.webp) 50% 100%/auto 122% repeat-x;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(58,47,40,.18))}
+.guirnalda{position:fixed;z-index:3;left:0;right:0;top:0;height:clamp(118px,18vh,176px);background:url(img/guirnalda.webp?v=3) 50% 100%/auto 122% repeat-x;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(51,47,75,.18))}
 .barra{position:fixed;z-index:6;top:calc(8px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none}
-.barra button{pointer-events:auto;width:46px;height:46px;border:0;border-radius:50%;background:var(--papel);box-shadow:0 3px 10px rgba(58,47,40,.28);display:grid;place-items:center}
+.barra button{pointer-events:auto;width:46px;height:46px;border:0;border-radius:50%;background:var(--papel);box-shadow:0 3px 10px rgba(51,47,75,.28);display:grid;place-items:center}
 .barra svg{width:24px;height:24px;fill:none;stroke:var(--tinta);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none}
 </style>
@@ -60,17 +61,17 @@ textarea{resize:vertical;line-height:1.4}label{display:block;font-weight:600}lab
 <style>
 #inicio .columna{gap:6px}#inicio .lema{text-wrap:balance;font-size:19px;line-height:1.35;max-width:22em;margin-inline:auto}
 .sentado{position:relative;padding-top:36px;margin-top:clamp(132px,23vh,210px)}
-.sentado .oso{position:absolute;left:50%;bottom:calc(100% - 26px);width:clamp(140px,24vh,216px);transform:translateX(-50%);filter:drop-shadow(0 8px 8px rgba(58,47,40,.25))}
+.sentado .oso{position:absolute;left:50%;bottom:calc(100% - 26px);width:clamp(140px,24vh,216px);transform:translateX(-50%);filter:drop-shadow(0 8px 8px rgba(51,47,75,.25))}
 .oso{display:block;aspect-ratio:520/575}
-.pie{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px}.pie .liga{background:var(--papel);border-radius:999px;padding:8px 18px;text-decoration:none;box-shadow:0 4px 12px rgba(58,47,40,.18)}
+.pie{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px}.pie .liga{background:var(--papel);border-radius:999px;padding:8px 18px;text-decoration:none;box-shadow:0 4px 12px rgba(51,47,75,.18)}
 </style>
 <main>
 <section class="pantalla" id="inicio">
   <div class="columna">
-    <h1 class="centro">¿Niña o niño?</h1>
+    <h1 class="centro">¿<span class="a">Niña</span> o <span class="o">niño</span>?</h1>
     <p class="lema centro">Juega, vota y descubre con nosotros quién viene en camino.</p>
     <form class="tarjeta sentado" id="f-inicio">
-      <img class="oso late" src="img/oso0.webp" alt="Osito de peluche que abraza un corazón tejido">
+      <img class="oso late" src="img/oso0.webp?v=3" alt="Osito de peluche que abraza un corazón tejido">
       <label for="nombre"><span>¿Cómo te llamas?</span><input id="nombre" maxlength="28" autocomplete="off" placeholder="Ejemplo: Tía Lupe" required></label>
       <button class="boton">Empezar a jugar</button>
       <button type="button" class="liga" id="b-miboleto" hidden>Ver mi boleto</button>
@@ -84,14 +85,14 @@ textarea{resize:vertical;line-height:1.4}label{display:block;font-weight:600}lab
 </section>
 
 <style>
-.puntos{display:flex;gap:8px;justify-content:center}.puntos i{width:34px;height:8px;border-radius:9px;background:var(--linea)}.puntos i.ya{background:var(--mar)}
+.puntos{display:flex;gap:8px;justify-content:center}.puntos i{width:34px;height:8px;border-radius:9px;background:var(--linea)}.puntos i:nth-child(odd).ya{background:#ee86ab}.puntos i:nth-child(even).ya{background:#6fb1ea}
 .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .dos button{border:2px solid var(--linea);background:#fff;border-radius:20px;padding:14px 10px 16px;display:grid;gap:8px;justify-items:center;align-content:start;font-weight:600;line-height:1.2;font-size:18px}
-@media (hover:hover){.dos button:hover{border-color:var(--mar)}}.dos button:active{background:var(--salvia)}
+@media (hover:hover){.dos button:hover{border-color:var(--mar)}}.dos button:active{background:var(--lila)}
 .dos svg{width:100%;max-width:116px;height:auto}
 .duelo{display:flex;height:46px;border-radius:999px;overflow:hidden;background:var(--linea);font-weight:600}
 .duelo i{font-style:normal;display:flex;align-items:center;padding:0 16px;white-space:nowrap;transition:width .6s}
-.duelo .a{background:var(--nina);color:#4a1a0c}.duelo .o{background:var(--nino);color:#0d3247;justify-content:flex-end;flex:1}
+.duelo .a{background:var(--nina);color:#55122f}.duelo .o{background:var(--nino);color:#0c2f52;justify-content:flex-end;flex:1}
 </style>
 <section class="pantalla" id="pistas" hidden>
   <div class="columna">
@@ -103,7 +104,7 @@ textarea{resize:vertical;line-height:1.4}label{display:block;font-weight:600}lab
       <p class="nota centro">Contesta lo que te imagines.</p>
     </div>
     <div class="tarjeta sentado" id="sabia" hidden>
-      <img class="oso late" src="img/oso0.webp" alt="">
+      <img class="oso late" src="img/oso0.webp?v=3" alt="">
       <p class="centro" id="dice" style="font-size:24px;line-height:1.2;font-weight:600"></p>
       <div class="duelo" id="duelo-pistas"></div>
       <p class="nota centro">Son creencias populares, solo para divertirse. Tu voto lo decides tú.</p>
@@ -116,9 +117,9 @@ textarea{resize:vertical;line-height:1.4}label{display:block;font-weight:600}lab
 #globos{overflow:hidden;touch-action:none;padding:0;display:block;user-select:none;-webkit-user-select:none}
 #cielo{position:absolute;inset:0;overflow:hidden}
 #cielo img{position:absolute;left:0;top:0;will-change:transform;pointer-events:none;-webkit-user-drag:none}
-.tablero{position:absolute;z-index:5;left:50%;top:calc(clamp(118px,18vh,176px) + 8px);transform:translateX(-50%);width:min(420px,calc(100% - 32px));background:var(--papel);border-radius:20px;padding:10px 16px 14px;box-shadow:0 8px 20px rgba(58,47,40,.22);pointer-events:none}
+.tablero{position:absolute;z-index:5;left:50%;top:calc(clamp(118px,18vh,176px) + 8px);transform:translateX(-50%);width:min(420px,calc(100% - 32px));background:var(--papel);border-radius:20px;padding:10px 16px 14px;box-shadow:0 8px 20px rgba(51,47,75,.22);pointer-events:none}
 .tablero div{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}.tablero b{font-size:32px;font-variant-numeric:tabular-nums;line-height:1.1}
-.tablero .tiempo{display:block;height:10px;border-radius:9px;background:var(--linea);overflow:hidden;margin-top:6px}.tiempo i{display:block;height:100%;background:var(--mar);border-radius:9px;transform-origin:0 50%}
+.tablero .tiempo{display:block;height:10px;border-radius:9px;background:var(--linea);overflow:hidden;margin-top:6px}.tiempo i{display:block;height:100%;background:linear-gradient(90deg,#ee86ab,#6fb1ea);border-radius:9px;transform-origin:0 50%}
 .aviso{position:absolute;z-index:7;inset:auto 16px max(8vh,28px);margin:auto;max-width:440px}
 .valores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;font-weight:600}.valores img{height:62px;display:block;margin:0 auto 4px}
 </style>
@@ -127,7 +128,7 @@ textarea{resize:vertical;line-height:1.4}label{display:block;font-weight:600}lab
   <div class="tablero"><div><span><b id="puntos">0</b> puntos</span><span><b id="seg">20</b> s</span></div><div class="tiempo"><i id="tiempo"></i></div></div>
   <div class="tarjeta aviso" id="g-antes">
     <h2 class="centro">Revienta globos</h2>
-    <div class="valores"><span><img src="img/g-crema.webp" alt="">Grande<br>5 puntos</span><span><img src="img/g-salvia.webp" alt="" style="height:44px;margin-top:18px">Chico<br>10 puntos</span><span><img src="img/g-oro.webp" alt="" style="height:44px;margin-top:18px">Dorado<br>25 puntos</span></div>
+    <div class="valores"><span><img src="img/g-rosa.webp?v=3" alt="">Grande<br>5 puntos</span><span><img src="img/g-azul.webp?v=3" alt="" style="height:44px;margin-top:18px">Chico<br>10 puntos</span><span><img src="img/g-oro.webp?v=3" alt="" style="height:44px;margin-top:18px">Dorado<br>25 puntos</span></div>
     <p class="nota centro">Tienes 20 segundos. Los puntos deciden si hay empate.</p>
     <button class="boton" id="g-empezar">Empezar</button>
   </div>
@@ -141,9 +142,9 @@ textarea{resize:vertical;line-height:1.4}label{display:block;font-weight:600}lab
 <style>
 .eleccion{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .eleccion button{border:0;background:none;padding:0;display:grid;justify-items:center;gap:2px;transition:transform .35s,opacity .35s;border-radius:24px}
-.eleccion img{width:100%;max-width:200px;animation:flota 3.6s ease-in-out infinite alternate;filter:drop-shadow(0 12px 12px rgba(58,47,40,.22))}
+.eleccion img{width:100%;max-width:200px;animation:flota 3.6s ease-in-out infinite alternate;filter:drop-shadow(0 12px 12px rgba(51,47,75,.22))}
 .eleccion button+button img{animation-delay:-1.8s}
-.eleccion span{font-size:28px;font-weight:600;background:var(--papel);border-radius:999px;padding:4px 24px;margin-top:-34px;position:relative;box-shadow:0 4px 12px rgba(58,47,40,.2)}
+.eleccion span{font-size:28px;font-weight:600;background:var(--papel);border-radius:999px;padding:4px 24px;margin-top:-34px;position:relative;box-shadow:0 4px 12px rgba(51,47,75,.2)}
 .eleccion [aria-checked=true]{transform:scale(1.07)}.eleccion [aria-checked=true] span{background:var(--tinta);color:#fff}
 .eleccion.hay [aria-checked=false]{opacity:.55;transform:scale(.88)}
 @keyframes flota{from{transform:translateY(-6px) rotate(-2deg)}to{transform:translateY(8px) rotate(2deg)}}
@@ -152,14 +153,15 @@ textarea{resize:vertical;line-height:1.4}label{display:block;font-weight:600}lab
   <div class="columna">
     <h2 class="centro">¿Quién crees que viene?</h2>
     <div class="eleccion" id="eleccion" role="radiogroup" aria-label="Tu voto">
-      <button role="radio" aria-checked="false" data-v="niña"><img src="img/globo-nina.webp" alt=""><span>Niña</span></button>
-      <button role="radio" aria-checked="false" data-v="niño"><img src="img/globo-nino.webp" alt=""><span>Niño</span></button>
+      <button role="radio" aria-checked="false" data-v="niña"><img src="img/globo-nina.webp?v=3" alt=""><span>Niña</span></button>
+      <button role="radio" aria-checked="false" data-v="niño"><img src="img/globo-nino.webp?v=3" alt=""><span>Niño</span></button>
     </div>
     <button class="boton" id="b-votar" disabled>Toca un globo</button>
   </div>
 </section>
 
 <style>
+h1 .a{color:var(--nina2)}h1 .o{color:var(--nino2)}
 input[type=range]{padding:0;border:0;min-height:44px;background:none;accent-color:var(--mar)}
 .fila{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 </style>
@@ -177,12 +179,12 @@ input[type=range]{padding:0;border:0;min-height:44px;background:none;accent-colo
 </section>
 
 <style>
-.envio{justify-self:center;background:var(--papel);border-radius:999px;padding:8px 20px;font-weight:600;text-align:center;box-shadow:0 4px 12px rgba(58,47,40,.18)}.envio.mal{color:var(--nina2);border-radius:18px}.envio.bien{color:var(--mar)}
-.boleto{position:relative;background:var(--papel);border-radius:22px;box-shadow:0 16px 34px rgba(58,47,40,.25);overflow:hidden}
-.boleto header{padding:18px 22px 16px;color:#4a1a0c;background:var(--nina)}.boleto.o header{color:#0d3247;background:var(--nino)}
+.envio{justify-self:center;background:var(--papel);border-radius:999px;padding:8px 20px;font-weight:600;text-align:center;box-shadow:0 4px 12px rgba(51,47,75,.18)}.envio.mal{color:var(--nina2);border-radius:18px}.envio.bien{color:var(--mar)}
+.boleto{position:relative;background:var(--papel);border-radius:22px;box-shadow:0 16px 34px rgba(51,47,75,.25);overflow:hidden}
+.boleto header{padding:18px 22px 16px;color:#55122f;background:var(--nina)}.boleto.o header{color:#0c2f52;background:var(--nino)}
 .boleto header strong{display:block;font-size:clamp(38px,11vw,52px);line-height:1;font-weight:600}
 .boleto dl{margin:0;padding:18px 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;border-top:3px dashed var(--linea)}
-.boleto dt{font-size:15px;color:#63554a}.boleto dd{margin:0;font-weight:600;overflow-wrap:anywhere}.boleto .todo{grid-column:1/-1}.boleto .todo dd{font:700 27px/1.15 Caveat,cursive}
+.boleto dt{font-size:15px;color:var(--suave)}.boleto dd{margin:0;font-weight:600;overflow-wrap:anywhere}.boleto .todo{grid-column:1/-1}.boleto .todo dd{font:700 27px/1.15 Caveat,cursive}
 .boleto img{position:absolute;right:6px;top:4px;width:112px}
 </style>
 <section class="pantalla" id="boleto" hidden>
@@ -202,7 +204,7 @@ input[type=range]{padding:0;border:0;min-height:44px;background:none;accent-colo
   <div class="columna">
     <h2 class="centro">Llegó el momento</h2>
     <form class="tarjeta sentado" id="f-codigo">
-      <img class="oso late" src="img/oso0.webp" alt="">
+      <img class="oso late" src="img/oso0.webp?v=3" alt="">
       <label for="clave"><span>Escribe el código secreto</span><input id="clave" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="OSITO-0000AA"></label>
       <p class="error centro" id="e-codigo" role="alert" hidden>Ese código no coincide. Revisa cada letra y número.</p>
       <button class="boton">Descubrir</button>
@@ -212,9 +214,9 @@ input[type=range]{padding:0;border:0;min-height:44px;background:none;accent-colo
 
 <style>
 #revela{overflow:hidden;align-content:center;padding-top:calc(clamp(118px,18vh,176px) + 8px);transition:background-color .8s}
-#revela.a{background:rgba(247,196,178,.82)}#revela.o{background:rgba(170,208,228,.82)}
+#revela.a{background:rgba(251,196,214,.82)}#revela.o{background:rgba(172,212,245,.82)}
 #sorpresa{border:0;background:none;padding:0;height:min(56vh,520px);display:grid;place-items:center;width:100%;touch-action:manipulation}
-#sorpresa img{height:100%;transform-origin:50% 40%;transition:transform .18s cubic-bezier(.3,1.7,.5,1);filter:drop-shadow(0 16px 18px rgba(58,47,40,.25))}
+#sorpresa img{height:100%;transform-origin:50% 40%;transition:transform .18s cubic-bezier(.3,1.7,.5,1);filter:drop-shadow(0 16px 18px rgba(51,47,75,.25))}
 #sorpresa.tiembla img{animation:tiembla .09s linear infinite}
 @keyframes tiembla{0%{translate:-4px 2px}50%{translate:4px -2px}100%{translate:-3px -2px}}
 #final h1{font-size:clamp(58px,17vw,112px)}#final .oso{width:min(56vw,30vh,280px);margin:auto}
@@ -228,11 +230,11 @@ input[type=range]{padding:0;border:0;min-height:44px;background:none;accent-colo
   <p class="ensayo" id="ensayo" hidden>Ensayo: este resultado es al azar</p>
   <div class="columna" id="inflar">
     <h2 class="centro" id="orden" aria-live="polite">Toca el globo para inflarlo</h2>
-    <button id="sorpresa" aria-label="Inflar el globo sorpresa"><img src="img/globo-sorpresa.webp" alt=""></button>
+    <button id="sorpresa" aria-label="Inflar el globo sorpresa"><img src="img/globo-sorpresa.webp?v=3" alt=""></button>
   </div>
   <div class="columna" id="final" hidden style="position:relative">
     <h1 id="sera" tabindex="-1" style="outline:0"></h1>
-    <img class="oso late" src="img/oso0.webp" alt="">
+    <img class="oso late" src="img/oso0.webp?v=3" alt="">
     <p id="atino" style="font-size:21px;line-height:1.3;font-weight:600"></p>
     <a class="boton" id="b-noticia" target="_blank" rel="noopener">Compartir la noticia</a>
     <button class="boton claro" id="b-ganadores" data-ir="marcador">Ver quién ganó</button>
@@ -241,15 +243,15 @@ input[type=range]{padding:0;border:0;min-height:44px;background:none;accent-colo
 </section>
 
 <style>
-.pestanas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--papel);border-radius:999px;padding:5px;box-shadow:0 6px 16px rgba(58,47,40,.18)}
-.pestanas button{border:0;background:none;border-radius:999px;min-height:46px;font-weight:600}.pestanas [aria-selected=true]{background:var(--tinta);color:#fff}
+.pestanas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--papel);border-radius:999px;padding:5px;box-shadow:0 6px 16px rgba(51,47,75,.18)}
+.pestanas button{border:0;background:none;border-radius:999px;min-height:46px;font-weight:600}.pestanas [aria-selected=true]{background:var(--mitad);color:#fff}
 .grande{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;font-weight:600}.grande b{display:block;font-size:64px;line-height:1;font-variant-numeric:tabular-nums}.grande .a b{color:var(--nina2)}.grande .o b{color:var(--nino2)}
 .lista{list-style:none;margin:0;padding:0}.lista li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--linea)}.lista.quita li{grid-template-columns:minmax(0,1fr) auto 44px;padding:8px 0}
-.lista strong{overflow-wrap:anywhere;line-height:1.2;display:block}.lista small{font-size:14px;color:#63554a;overflow-wrap:anywhere;display:block}
-.vivo{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;color:#63554a}.vivo.si::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--mar);animation:late 1.8s ease-in-out infinite}@keyframes late{50%{opacity:.25}}
-.voto{border-radius:999px;padding:3px 14px;font-weight:600;background:var(--nina);color:#4a1a0c}.voto.o{background:var(--nino);color:#0d3247}
-.lista button{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;color:#63554a}
-.clave{font-size:clamp(30px,9vw,40px);font-weight:600;text-align:center;background:var(--salvia);border-radius:18px;padding:16px 8px}
+.lista strong{overflow-wrap:anywhere;line-height:1.2;display:block}.lista small{font-size:14px;color:var(--suave);overflow-wrap:anywhere;display:block}
+.vivo{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;color:var(--suave)}.vivo.si::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--mar);animation:late 1.8s ease-in-out infinite}@keyframes late{50%{opacity:.25}}
+.voto{border-radius:999px;padding:3px 14px;font-weight:600;background:var(--nina);color:#55122f}.voto.o{background:var(--nino);color:#0c2f52}
+.lista button{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;color:var(--suave)}
+.clave{font-size:clamp(30px,9vw,40px);font-weight:600;text-align:center;background:var(--mitadc);border-radius:18px;padding:16px 8px}
 details summary{cursor:pointer;font-weight:600;color:var(--mar);min-height:44px;display:flex;align-items:center}details form{display:grid;gap:10px}
 .eleccion2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.eleccion2 label{position:relative}.eleccion2 input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
 .eleccion2 span{display:grid;place-items:center;min-height:60px;border:2px solid var(--linea);border-radius:18px;background:#fff;margin:0;font-size:19px}.eleccion2 :checked+span{border-color:var(--tinta);background:var(--tinta);color:#fff}.eleccion2 :focus-visible+span{outline:3px solid var(--mar);outline-offset:3px}
