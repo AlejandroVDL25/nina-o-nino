@@ -82,18 +82,18 @@ const D = {
   salado: dib(`<circle cx="50" cy="54" r="34" fill="#b9cf8a"/><circle cx="50" cy="54" r="26" fill="#eef4cf"/><path d="M50 54V28M50 54l22-13M50 54l22 13M50 54v26M50 54L28 67M50 54L28 41" ${L} stroke="#9fb86c" stroke-width="5"/><circle cx="50" cy="54" r="34" ${L}/><path d="M92 26l6 10-6 10-6-10zM102 60l5 8-5 8-5-8z" fill="#fff" stroke="#3a2f28" stroke-width="3" stroke-linejoin="round"/>`),
   migajon: dib(`<path d="M24 62c-8-22 14-38 36-38s44 16 36 38c-3 12-14 18-36 18s-33-6-36-18z" fill="#fff6e2"/><path d="M42 48q6-6 12 0M66 42q6-5 10 1M50 64q7-6 13 0M74 60q5-4 9 0" ${L} stroke="#d9bd8c"/><path d="M24 62c-8-22 14-38 36-38s44 16 36 38c-3 12-14 18-36 18s-33-6-36-18z" ${L}/>`),
   orilla: dib(`<path d="M12 60c2-20 24-34 48-34s46 14 48 34c1 14-20 22-48 22S11 74 12 60z" fill="#d9a05c"/><path d="M28 50q30-22 64 0q-30 12-64 0z" fill="#f3d6a0"/><path d="M12 60c2-20 24-34 48-34s46 14 48 34c1 14-20 22-48 22S11 74 12 60zM28 50q30-22 64 0q-30 12-64 0z" ${L}/>`),
-  circulos: dib(`<path d="M60 6v30" ${L} stroke-width="3"/><circle cx="60" cy="50" r="13" fill="none" stroke="#d6a94e" stroke-width="7"/><ellipse cx="60" cy="74" rx="42" ry="15" ${L} stroke="#17616b"/><path d="M92 74l11 3-4-12" ${L} stroke="#17616b"/>`),
-  lados: dib(`<path d="M60 6l-14 30" ${L} stroke-width="3"/><circle cx="41" cy="49" r="13" fill="none" stroke="#d6a94e" stroke-width="7"/><path d="M18 82h84M28 73l-11 9 11 9M92 73l11 9-11 9" ${L} stroke="#17616b"/>`),
-  cuchara: dib(`<ellipse cx="60" cy="28" rx="18" ry="23" fill="#dfe3e4"/><path d="M52 18q-5 9 0 18" ${L} stroke="#fff" stroke-width="5"/><ellipse cx="60" cy="28" rx="18" ry="23" ${L}/><path d="M60 51v43" ${L} stroke-width="8"/>`),
-  tenedor: dib(`<path d="M44 6v26c0 12 32 12 32 0V6" fill="#dfe3e4" ${L}/><path d="M55 6v24M65 6v24" ${L}/><path d="M60 42v52" ${L} stroke-width="8"/>`),
+  redonda: dib(`<path d="M46 32c-9-24 37-24 28 0" fill="#7a4e32" ${L}/><path d="M50 36h20c10 2 13 10 14 18 10 16 0 38-24 38S26 70 36 54c1-8 4-16 14-18z" fill="#f1dcc0" ${L}/><circle cx="60" cy="20" r="11" fill="#e5b48d" ${L}/><path d="M49 18c4-9 18-9 22 0" fill="#7a4e32" ${L}/><path d="M37 60c-4 12 6 18 15 15M83 60c4 12-6 18-15 15" ${L}/><path d="M60 72c-5-4-7-7-4-9q3-1 4 2 1-3 4-2c3 2 1 5-4 9z" fill="#d9654b"/>`),
+  picuda: dib(`<circle cx="37" cy="19" r="8" fill="#7a4e32" ${L}/><path d="M43 36c-9 12-11 36-4 54h27c0-5 2-8 6-9 13-3 23-8 23-16 0-7-11-11-21-15-6-3-7-9-12-13-5-4-13-4-19-1z" fill="#f1dcc0" ${L}/><circle cx="53" cy="21" r="12" fill="#e5b48d" ${L}/><path d="M43 27c-7-17 13-24 21-12-9 0-15 3-16 11z" fill="#7a4e32" ${L}/><path d="M49 50c-2 14 7 20 22 19" ${L}/><path d="M83 69c-5-4-7-7-4-9q3-1 4 2 1-3 4-2c3 2 1 5-4 9z" fill="#d9654b"/>`),
+  rapido: dib(`<path d="M60 92C18 64 12 42 22 27c9-13 29-12 38 5 9-17 29-18 38-5 10 15 4 37-38 65z" fill="#e58a76" ${L}/><path d="M27 50h9l5-13 8 27 9-35 9 35 7-21 5 7h13" ${L} stroke="#fff"/><path d="M9 28q-6 14 1 28M111 28q6 14-1 28" ${L} stroke-width="3.500"/>`),
+  calma: dib(`<path d="M60 92C18 64 12 42 22 27c9-13 29-12 38 5 9-17 29-18 38-5 10 15 4 37-38 65z" fill="#e58a76" ${L}/><path d="M29 48c9 0 10-9 17-9s8 17 15 17 8-10 15-10 8 4 14 4" ${L} stroke="#fff"/>`),
   panza: dib(`<circle cx="60" cy="17" r="13" fill="#e5b48d"/><path d="M42 34h30c30 8 30 48 6 54H42z" fill="#a8ad91"/><circle cx="60" cy="17" r="13" ${L}/><path d="M42 34h30c30 8 30 48 6 54H42zM50 54c10 14 24 12 34 4" ${L}/>`),
   igual: dib(`<circle cx="60" cy="17" r="13" fill="#e5b48d"/><path d="M42 34h36v54H42z" fill="#a8ad91"/><circle cx="60" cy="17" r="13" ${L}/><path d="M42 34h36v54H42zM50 60h20" ${L}/>`)
 };
 const PISTAS = [
   ['¿Qué se le antoja más a mamá?', 'Algo dulce', 'dulce', 'Algo salado o ácido', 'salado'],
   ['Mamá parte un bolillo. ¿Qué se come primero?', 'El migajón', 'migajon', 'La orillita', 'orilla'],
-  ['Cuelgas un anillo sobre la pancita. ¿Cómo se mueve?', 'En círculos', 'circulos', 'De lado a lado', 'lados'],
-  ['Hay una cuchara y un tenedor bajo dos cojines. ¿En cuál se sienta mamá?', 'En la cuchara', 'cuchara', 'En el tenedor', 'tenedor'],
+  ['¿Cómo tiene la pancita mamá?', 'Redonda y ancha', 'redonda', 'Picuda y al frente', 'picuda'],
+  ['¿Cómo late el corazoncito del bebé?', 'Rapidísimo, como caballito', 'rapido', 'Más tranquilo', 'calma'],
   ['¿Papá también subió de peso?', 'Sí, por solidaridad', 'panza', 'No, sigue igual', 'igual']
 ];
 let nP = 0, sies = 0;

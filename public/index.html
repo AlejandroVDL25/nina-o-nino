@@ -87,7 +87,7 @@ textarea{resize:vertical;line-height:1.4}label{display:block;font-weight:600}lab
 .puntos{display:flex;gap:8px;justify-content:center}.puntos i{width:34px;height:8px;border-radius:9px;background:var(--linea)}.puntos i.ya{background:var(--mar)}
 .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .dos button{border:2px solid var(--linea);background:#fff;border-radius:20px;padding:14px 10px 16px;display:grid;gap:8px;justify-items:center;align-content:start;font-weight:600;line-height:1.2;font-size:18px}
-.dos button:hover{border-color:var(--mar)}.dos button:active{background:var(--salvia)}
+@media (hover:hover){.dos button:hover{border-color:var(--mar)}}.dos button:active{background:var(--salvia)}
 .dos svg{width:100%;max-width:116px;height:auto}
 .duelo{display:flex;height:46px;border-radius:999px;overflow:hidden;background:var(--linea);font-weight:600}
 .duelo i{font-style:normal;display:flex;align-items:center;padding:0 16px;white-space:nowrap;transition:width .6s}
@@ -98,7 +98,7 @@ textarea{resize:vertical;line-height:1.4}label{display:block;font-weight:600}lab
     <h2 class="centro">Las pistas de la abuela</h2>
     <div class="tarjeta" id="pista">
       <div class="puntos" id="avance" role="img"></div>
-      <p id="pregunta" class="centro" style="font-size:22px;line-height:1.25;font-weight:600;min-height:3.7em;display:grid;place-items:center"></p>
+      <p id="pregunta" class="centro" style="text-wrap:balance;font-size:22px;line-height:1.25;font-weight:600;min-height:3.7em;display:grid;place-items:center"></p>
       <div class="dos" id="opciones"></div>
       <p class="nota centro">Contesta lo que te imagines.</p>
     </div>
