@@ -33,17 +33,35 @@ button,input,textarea,select{font:inherit;color:inherit}button,.boton{cursor:poi
 .liga{border:0;background:none;color:var(--mar);font-weight:600;min-height:44px;padding:8px 12px;text-decoration:underline;text-underline-offset:4px}
 input,textarea,select{width:100%;min-height:52px;padding:12px 16px;border:2px solid var(--linea);border-radius:16px;background:#fff;font-size:18px}
 textarea{resize:vertical;line-height:1.4}label{display:block;font-weight:600}label>span{display:block;margin-bottom:6px}
-.pantalla{position:fixed;inset:0;overflow-y:auto;display:grid;align-content:start;justify-items:center;padding:calc(clamp(128px,20vh,190px) + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.pantalla{position:fixed;inset:0;overflow:hidden auto;display:grid;align-content:start;justify-items:center;padding:calc(clamp(128px,20vh,190px) + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .columna{width:100%;max-width:460px;display:grid;gap:16px}
 .tarjeta{background:var(--papel);border-radius:22px;padding:22px;box-shadow:0 16px 34px rgba(51,47,75,.22);display:grid;gap:14px}
 .tarjeta:not(.sentado){background:var(--mitadc) top/100% 6px no-repeat,var(--papel);overflow:hidden}
 .nota{font-size:15px;color:var(--suave)}.centro{text-align:center}.error{color:var(--nina2);font-weight:600}
+/* escena 3D */
+#mar{position:fixed;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s;pointer-events:none}.d3 #mar{opacity:1}
+#guir3d{position:absolute;left:0;top:0;width:100%;height:calc(100% + 34px);opacity:0}.d3 #guir3d{opacity:1}.d3 .guirnalda{background-image:none!important;filter:none!important}
+.oso3d{position:absolute;pointer-events:none}.d3 img.oso,.d3 .eleccion img,.d3 #sorpresa img{opacity:0!important}img.oso{cursor:pointer}
+.d3 #revela.a,.d3 #revela.o{background:none}
+/* cada pantalla entra girando, como una tarjeta de verdad */
+.columna>*{animation:entra .62s cubic-bezier(.2,.85,.25,1.08) both}.columna>:nth-child(2){animation-delay:.07s}.columna>:nth-child(3){animation-delay:.14s}.columna>:nth-child(4){animation-delay:.21s}.columna>:nth-child(n+5){animation-delay:.28s}
+@keyframes entra{from{opacity:0;transform:perspective(900px) translateY(54px) rotateX(-26deg) scale(.95)}}
+.boton{position:relative;overflow:hidden}.boton::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.42) 50%,transparent 58%);transform:translateX(-110%);animation:brillo 5.5s ease-in-out infinite;pointer-events:none}.boton:disabled::after{display:none}
+@keyframes brillo{0%,62%{transform:translateX(-110%)}92%,100%{transform:translateX(110%)}}
+.l3{display:inline-block;transform-origin:50% 90%;animation:onda 3.4s ease-in-out infinite;animation-delay:calc(var(--i)*.13s)}
+@keyframes onda{0%,55%,100%{transform:none}22%{transform:perspective(320px) translateY(-9px) rotateX(20deg) rotateZ(-3deg)}38%{transform:perspective(320px) translateY(2px) rotateX(-8deg)}}
+h1 .a{text-shadow:0 1px 0 #96234f,0 2px 0 #96234f,0 3px 0 #861e46,0 4px 0 #861e46,0 9px 12px rgba(120,30,70,.30)}h1 .o{text-shadow:0 1px 0 #184e82,0 2px 0 #184e82,0 3px 0 #144472,0 4px 0 #144472,0 9px 12px rgba(20,60,110,.30)}
+.dos svg{animation:mece 3.2s ease-in-out infinite alternate}.dos button+button svg{animation-delay:-1.6s}@keyframes mece{from{transform:perspective(400px) translateY(2px) rotateY(-16deg) rotateZ(-2deg)}to{transform:perspective(400px) translateY(-4px) rotateY(16deg) rotateZ(2deg)}}
+.valores img{animation:mece 2.8s ease-in-out infinite alternate}.valores span:nth-child(2) img{animation-delay:-.9s}.valores span:nth-child(3) img{animation-delay:-1.9s}
+.boleto img{animation:navega 4.2s ease-in-out infinite;transform-origin:50% 90%}@keyframes navega{0%,100%{transform:translateY(0) rotate(-3.5deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+.salta{animation:salta .7s cubic-bezier(.3,1.7,.5,1)}@keyframes salta{35%{transform:perspective(300px) scale(1.35) rotateX(-22deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <noscript><p style="position:fixed;z-index:20;inset:auto 16px 16px;background:#fffafc;padding:16px;border-radius:16px">Este juego necesita JavaScript activado en el navegador.</p></noscript>
 <img class="fondo" src="img/playa.jpg?v=3" alt="">
+<canvas id="mar" aria-hidden="true"></canvas>
 
 <style>
 .guirnalda{position:fixed;z-index:3;left:0;right:0;top:0;height:clamp(118px,18vh,176px);background:url(img/guirnalda.webp?v=3) 50% 100%/auto 122% repeat-x;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(51,47,75,.18))}
@@ -52,7 +70,7 @@ textarea{resize:vertical;line-height:1.4}label{display:block;font-weight:600}lab
 .barra svg{width:24px;height:24px;fill:none;stroke:var(--tinta);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none}
 </style>
-<div class="guirnalda" id="guirnalda"></div>
+<div class="guirnalda" id="guirnalda"><canvas id="guir3d" aria-hidden="true"></canvas></div>
 <div class="barra">
   <button id="atras" aria-label="Volver" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><i></i>
   <button id="sonido" aria-label="Sonido" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path id="ondas" d="M16.5 9a4 4 0 010 6M19 6.500a8 8 0 010 11"/></svg></button>
@@ -245,7 +263,7 @@ input[type=range]{padding:0;border:0;min-height:44px;background:none;accent-colo
 <style>
 .pestanas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--papel);border-radius:999px;padding:5px;box-shadow:0 6px 16px rgba(51,47,75,.18)}
 .pestanas button{border:0;background:none;border-radius:999px;min-height:46px;font-weight:600}.pestanas [aria-selected=true]{background:var(--mitad);color:#fff}
-.grande{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;font-weight:600}.grande b{display:block;font-size:64px;line-height:1;font-variant-numeric:tabular-nums}.grande .a b{color:var(--nina2)}.grande .o b{color:var(--nino2)}
+.grande{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;font-weight:600}.grande b{display:block;transform-origin:50% 80%;font-size:64px;line-height:1;font-variant-numeric:tabular-nums}.grande .a b{color:var(--nina2)}.grande .o b{color:var(--nino2)}
 .lista{list-style:none;margin:0;padding:0}.lista li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--linea)}.lista.quita li{grid-template-columns:minmax(0,1fr) auto 44px;padding:8px 0}
 .lista strong{overflow-wrap:anywhere;line-height:1.2;display:block}.lista small{font-size:14px;color:var(--suave);overflow-wrap:anywhere;display:block}
 .vivo{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;color:var(--suave)}.vivo.si::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--mar);animation:late 1.8s ease-in-out infinite}@keyframes late{50%{opacity:.25}}
@@ -327,6 +345,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--mar);min-height:44px;
 </main>
 <canvas id="fx"></canvas>
 <p id="aviso" role="status" style="position:fixed;z-index:12;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tinta);color:#fff;border-radius:999px;padding:12px 22px;font-weight:600;width:max-content;max-width:calc(100% - 32px)" hidden></p>
+<script src="escena.js"></script>
 <script src="juego.js"></script>
 </body>
 </html>

@@ -52,11 +52,11 @@ const TONOS = { 'niña': ['#f59dbf', '#fbd0e0', '#fffafc', '#e2658f', '#f3d49a']
 
 // ---------- el corazón del osito late ----------
 const FR = [0, 1, 2, 3].map(i => { const m = new Image(); m.src = `img/oso${i}.webp?v=3`; return m; });
-if (!quieto) { let k = 0; const s = [0, 2, 3, 2, 1, 0, 1, 0, 0, 0]; setInterval(() => { k = (k + 1) % s.length; for (const o of todos('.late')) if (o.offsetParent) o.src = FR[s[k]].src; }, 95); }
+if (!quieto) { let k = 0; const s = [0, 2, 3, 2, 1, 0, 1, 0, 0, 0]; setInterval(() => { if (Escena.ok) return; k = (k + 1) % s.length; for (const o of todos('.late')) if (o.offsetParent) o.src = FR[s[k]].src; }, 95); }
 
 // ---------- pantallas ----------
 const VUELTA = { pistas: 'inicio', globos: 'pistas', voto: 'inicio', extras: 'voto', boleto: 'inicio', marcador: 'inicio', codigo: 'inicio', papas: 'inicio', guardian: 'inicio', revela: 'inicio' };
-let actual = 'inicio';
+let actual = 'inicio', colu = null, tinta = 0;
 function ir(p) {
   if (!$(p) || (p === 'papas' && !mem.clave)) p = 'inicio';
   if (p !== 'globos') pararGlobos();
@@ -64,6 +64,7 @@ function ir(p) {
   if (p === 'inicio') { $('nombre').value ||= mem.yo.nombre || ''; $('b-miboleto').hidden = !mem.yo.voto; $('b-papas').hidden = !mem.clave; }
   if (p === 'pistas') empezarPistas(); if (p === 'globos') { $('g-antes').hidden = false; $('g-despues').hidden = true; }
   if (p === 'voto') pintaVoto(); if (p === 'boleto') pintaBoleto(); if (p === 'papas') pintaPapas(); if (p === 'codigo') $('e-codigo').hidden = true;
+  colu = $(p).querySelector('.columna:not([hidden])'); Escena.decoran = !/^(globos|voto|revela)$/.test(p); Escena.rapido = p === 'globos'; if (p !== 'revela') tinta = 0; Escena.acomoda();
   if (p === 'marcador') { $('b-jugar').hidden = !!mem.yo.voto; pintaMarcador(); } mira();
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) ir(b.dataset.ir); });
@@ -107,7 +108,7 @@ $('opciones').onclick = e => {
   const b = e.target.closest('button'); if (!b) return; sies += +b.dataset.r; nota([523, 587, 659, 784, 880][nP], 0, .7); nP++;
   if (nP < PISTAS.length) return pintaPista();
   const nina = sies > PISTAS.length / 2, n = nina ? sies : PISTAS.length - sies; mem.yo.pistas = nina ? 'niña' : 'niño'; guarda();
-  $('pista').hidden = true; $('sabia').hidden = false; $('dice').textContent = `Según la abuela, sería ${nina ? 'niña' : 'niño'}: ${n} de ${PISTAS.length} pistas`; duelo($('duelo-pistas'), sies, PISTAS.length - sies); $('pistas').scrollTop = 0; campanas([659, 784, 1047]);
+  $('pista').hidden = true; $('sabia').hidden = false; Escena.acomoda(); $('dice').textContent = `Según la abuela, sería ${nina ? 'niña' : 'niño'}: ${n} de ${PISTAS.length} pistas`; duelo($('duelo-pistas'), sies, PISTAS.length - sies); $('pistas').scrollTop = 0; campanas([659, 784, 1047]);
 };
 function duelo(el, a, o) { const t = a + o, p = t ? a / t * 100 : 50; el.innerHTML = `<i class="a" style="width:${p}%">${p > 14 ? 'Niña' : ''}</i><i class="o">${p < 86 ? 'Niño' : ''}</i>`; el.setAttribute('role', 'img'); el.setAttribute('aria-label', `Niña ${a}, niño ${o}`); }
 
@@ -124,7 +125,7 @@ function cuadro(ahora) {
   $('seg').textContent = Math.ceil(queda); $('tiempo').style.transform = `scaleX(${queda / SEGUNDOS})`;
   gl.sig -= dt;
   if (gl.sig <= 0 && queda > .8) {
-    gl.sig = (.46 - .2 * gl.t / SEGUNDOS) * Math.max(.45, Math.min(1, 460 / W)); const r = Math.random(), k = r < .1 ? 'oro' : r < .46 ? 'chico' : 'grande', T = TIPOS[k], w = azar(...T.w), c = T.i[Math.random() * T.i.length | 0], im = new Image(); im.src = `img/g-${c}.webp?v=3`; im.alt = ''; im.style.width = w + 'px'; $('cielo').append(im);
+    gl.sig = (.46 - .2 * gl.t / SEGUNDOS) * Math.max(.45, Math.min(1, 460 / W)); const r = Math.random(), k = r < .1 ? 'oro' : r < .46 ? 'chico' : 'grande', T = TIPOS[k], w = azar(...T.w), c = T.i[Math.random() * T.i.length | 0], im = Escena.ok ? { style: {}, remove() {} } : new Image(); if (!Escena.ok) { im.src = `img/g-${c}.webp?v=3`; im.alt = ''; im.style.width = w + 'px'; $('cielo').append(im); }
     gl.b.push({ im, k, c, w, h: w * 1.175, x: azar(6, Math.max(8, W - w - 6)), y: H + 10, s: azar(...T.s) * (H / 760) * (1 + .25 * gl.t / SEGUNDOS), f: azar(0, 6), a: azar(8, 24) });
   }
   for (const b of gl.b) { b.y -= b.s * dt; b.px = b.x + Math.sin(gl.t * 1.7 + b.f) * b.a; b.im.style.transform = `translate(${b.px}px,${b.y}px) rotate(${Math.sin(gl.t * 1.7 + b.f) * 5}deg)`; }
@@ -141,6 +142,30 @@ function finGlobos() {
   $('g-total').textContent = `${pts} puntos`; $('g-detalle').textContent = `Reventaste ${n} ${n === 1 ? 'globo' : 'globos'}${oro ? `, ${oro} ${oro === 1 ? 'dorado' : 'dorados'}` : ''}.` + (rec ? '' : ` Tu mejor marca sigue siendo ${mejor}.`); $('g-despues').hidden = false; campanas([523, 659, 784, 1047]);
 }
 $('g-empezar').onclick = $('g-otra').onclick = empezarGlobos;
+
+// ---------- lo que el juego pone dentro de la escena 3D ----------
+const c3 = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const LATEX = { crema: c3('#fff4f3'), rosa: c3('#f58db3'), rosita: c3('#fbc8da'), azul: c3('#74b5ef'), celeste: c3('#a6d1fb'), oro: c3('#f0c677') }, ROSA = c3('#f584ae'), AZUL = c3('#67adee');
+const subida = Array.from({ length: 13 }, (_, i) => ({ x: (i + .5) / 13 + azar(-.03, .03), w: azar(46, 104), v: azar(.75, 1.35), f: azar(0, 6), y: Math.random() }));
+Escena.capa = t => {
+  const l = [];
+  if (actual === 'globos' && gl) for (const b of gl.b) l.push({ x: b.px + b.w / 2, y: b.y + b.w * .57, w: b.w, ang: .12 * Math.sin(gl.t * 1.7 + b.f), c1: LATEX[b.c], oro: b.k === 'oro', hilo: .55 });
+  if (actual === 'voto') for (const b of todos('[data-v]')) { const r = b.firstElementChild.getBoundingClientRect(), n = b.dataset.v === 'niña'; l.push({ x: r.left + r.width / 2, y: r.top + r.height * .308, w: r.width * .88, ang: .07 * Math.sin(t * 1.25 + (n ? 0 : 2)), c1: n ? ROSA : AZUL, alfa: elegido && b.dataset.v !== elegido ? .5 : 1, hilo: .75 }); }
+  if (actual === 'revela' && R) {
+    if (!$('inflar').hidden) { const r = $('sorpresa').firstElementChild.getBoundingClientRect(); l.push({ x: r.left + r.width / 2, y: r.top + r.height * .308, w: r.width * .88, ang: .05 * Math.sin(t * 1.3) + (R.n % 2 ? .04 : -.04), c1: ROSA, c2: AZUL, giro: 1.05 * Math.sin(t * .95), hilo: .75 }); }
+    else { const H = innerHeight + 420; for (const s of subida) l.push({ x: s.x * innerWidth + 16 * Math.sin(t * .8 * s.v + s.f), y: innerHeight + 150 - (s.y * H + t * 74 * s.v) % H, w: s.w, ang: .11 * Math.sin(t * s.v + s.f), c1: R.sexo === 'niña' ? ROSA : AZUL }); }
+  }
+  return l;
+};
+const FONDO = { 1: c3('#fbc4d6'), '-1': c3('#acd4f5') };
+Escena.cuadro = inc => {
+  const T = Escena.tinte, meta = tinta ? .78 : 0; if (tinta) [T[0], T[1], T[2]] = FONDO[tinta]; T[3] += (meta - T[3]) * (tinta ? .06 : .3);
+  if (!colu) return; const f = document.activeElement, fijo = f && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName) || colu.offsetHeight > 1700;
+  colu.style.transform = fijo ? '' : `perspective(1100px) rotateY(${(inc[0] * 3).toFixed(2)}deg) rotateX(${(inc[1] * 2.2).toFixed(2)}deg)`;
+};
+function letras3d(el, partes) { let i = 0; el.setAttribute('aria-label', partes.map(p => p[1]).join('')); el.innerHTML = partes.map(([c, s]) => `<span aria-hidden="true" class="${c}">${[...s].map(x => x === ' ' ? ' ' : `<span class="l3" style="--i:${i++}">${x}</span>`).join('')}</span>`).join(''); }
+letras3d(document.querySelector('#inicio h1'), [['', '¿'], ['a', 'Niña'], ['', ' o '], ['o', 'niño'], ['', '?']]);
+document.addEventListener('click', e => { const o = e.target.closest('img.oso'); if (!o) return; const r = o.getBoundingClientRect(); Escena.salta(); lanza(r.left + r.width / 2, r.top + r.height * .6, ['#f59dbf', '#85bdf0', '#fffafc', '#f3d49a'], 26, 420, 1); campanas([784, 988, 1175]); });
 
 // ---------- voto ----------
 let elegido = '';
@@ -225,7 +250,7 @@ addEventListener('pointerdown', () => { const dormido = Date.now() - desde > DES
 function pintaMarcador() {
   if (actual !== 'marcador' && actual !== 'papas') return;
   const s = $(actual), de = x => s.querySelector(x), gana = mem.fue || '', panel = actual === 'papas', [a, o] = suma(M.votos), carga = M.rev < 0;
-  de('[data-n=a]').textContent = a; de('[data-n=o]').textContent = o; duelo(de('[data-duelo]'), a, o);
+  for (const [k, v] of [['a', a], ['o', o]]) { const b = de(`[data-n=${k}]`); if (b.textContent !== String(v)) { b.textContent = v; b.classList.remove('salta'); void b.offsetWidth; b.classList.add('salta'); } } duelo(de('[data-duelo]'), a, o);
   const l = M.votos.filter(v => !gana || v.v === gana); if (gana) l.sort((x, y) => y.p - x.p);
   const viva = de('[data-vivo]'); viva.className = 'vivo' + (carga || falla || M.cerrado ? '' : ' si');
   viva.textContent = falla ? 'Sin conexión. Vuelvo a intentar en unos segundos.' : carga ? 'Cargando votos…' : M.cerrado ? 'La votación ya cerró' : Date.now() - desde > DESCANSA ? 'En pausa. Toca la pantalla para seguir.' : 'Se actualiza solo';
@@ -252,7 +277,7 @@ $('f-codigo').onsubmit = e => { e.preventDefault(); const s = leeCodigo($('clave
 // ---------- revelación ----------
 let R = null; const TOQUES = 12;
 function revelar(sexo, ensayo = false) {
-  R = { sexo, ensayo, n: 0, listo: false }; $('lluvia').textContent = ''; ir('revela'); $('revela').classList.remove('a', 'o'); $('ensayo').hidden = !ensayo; $('inflar').hidden = false; $('final').hidden = true; $('orden').textContent = 'Toca el globo para inflarlo'; $('sorpresa').classList.remove('tiembla'); $('sorpresa').firstElementChild.style.transform = 'scale(.46)'; $('sorpresa').firstElementChild.style.opacity = 1;
+  R = { sexo, ensayo, n: 0, listo: false }; $('lluvia').textContent = ''; ir('revela'); $('revela').classList.remove('a', 'o'); $('ensayo').hidden = !ensayo; $('inflar').hidden = false; $('final').hidden = true; $('orden').textContent = 'Toca el globo para inflarlo'; tinta = 0; Escena.acomoda(); $('sorpresa').classList.remove('tiembla'); $('sorpresa').firstElementChild.style.transform = 'scale(.46)'; $('sorpresa').firstElementChild.style.opacity = 1;
 }
 $('sorpresa').onclick = () => {
   if (!R || R.listo) return; R.n++; nota(330 * 2 ** (R.n / 12), 0, .35, .12); $('sorpresa').firstElementChild.style.transform = `scale(${.46 + .56 * R.n / TOQUES}) rotate(${R.n % 2 ? 3 : -3}deg)`;
@@ -263,10 +288,10 @@ function explota() {
   if (!R || actual !== 'revela') return; const { sexo } = R, r = $('sorpresa').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height * .38; pop(.6);
   for (let i = 0; i < 5; i++) setTimeout(() => { if (actual === 'revela') lanza(i ? azar(.1, .9) * innerWidth : x, i ? azar(.1, .45) * innerHeight : y, TONOS[sexo], i ? 70 : 170, i ? 640 : 980, i ? 1.9 : 2.3); }, i * 420);
   campanas([523, 659, 784, 1047, 1319, 1568]); setTimeout(() => campanas([784, 1047, 1319, 2093]), 900);
-  $('inflar').hidden = true; $('final').hidden = false; $('revela').classList.add(sexo === 'niña' ? 'a' : 'o'); $('sera').textContent = `¡Es ${sexo}!`; $('sera').focus({ preventScroll: true });
+  $('inflar').hidden = true; $('final').hidden = false; tinta = sexo === 'niña' ? 1 : -1; colu = $('final'); Escena.acomoda(); for (let i = 0; i < 5; i++) setTimeout(() => { if (actual === 'revela') Escena.salta(); }, 500 + i * 1300); $('revela').classList.add(sexo === 'niña' ? 'a' : 'o'); letras3d($("sera"), [['', '¡Es '], [sexo === 'niña' ? 'a' : 'o', sexo], ['', '!']]); $('sera').focus({ preventScroll: true });
   const yo = mem.yo; $('atino').textContent = !yo.voto ? 'Ya te esperamos con todo el amor.' : yo.voto === sexo ? `¡Le atinaste, ${yo.nombre || 'invitado'}!` : `${yo.nombre || 'Invitado'}, esta vez la sorpresa ganó.`;
   $('b-noticia').hidden = $('b-ganadores').hidden = R.ensayo; $('b-noticia').href = whats(`🧸 ¡Es ${sexo}! Ya sabemos quién viene en camino.`);
-  if (!quieto) $('lluvia').innerHTML = Array.from({ length: 11 }, (_, i) => { const d = azar(7, 13); return `<img src="img/globo-${sexo === 'niña' ? 'nina' : 'nino'}.webp?v=3" alt="" style="left:${i * 9 + azar(-4, 2)}%;width:${azar(54, 112)}px;animation-duration:${d}s;animation-delay:-${azar(0, d)}s;opacity:.92">`; }).join('');
+  if (!quieto && !Escena.ok) $('lluvia').innerHTML = Array.from({ length: 11 }, (_, i) => { const d = azar(7, 13); return `<img src="img/globo-${sexo === 'niña' ? 'nina' : 'nino'}.webp?v=3" alt="" style="left:${i * 9 + azar(-4, 2)}%;width:${azar(54, 112)}px;animation-duration:${d}s;animation-delay:-${azar(0, d)}s;opacity:.92">`; }).join('');
 }
 $('b-repetir').onclick = () => revelar(R.sexo, R.ensayo);
 
