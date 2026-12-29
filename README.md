@@ -1,4 +1,4 @@
-# ¿Niña o niño?
+# ¿Niña o Niño?
 
 Juego de revelación para celular con marcador en vivo.
 

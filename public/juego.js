@@ -1,4 +1,4 @@
-// ¿Niña o niño? · juego de revelación con marcador en vivo.
+// ¿Niña o Niño? · juego de revelación con marcador en vivo.
 const SEGUNDOS = 20;
 
 const $ = id => document.getElementById(id);
@@ -35,18 +35,18 @@ pintaSonido();
 // ---------- confeti ----------
 const fx = $('fx'), cx = fx.getContext('2d'); let ps = [], fxOn = false;
 const mide = () => { const r = Math.min(2, devicePixelRatio || 1); fx.width = innerWidth * r; fx.height = innerHeight * r; cx.setTransform(r, 0, 0, r, 0, 0); };
-addEventListener('resize', mide); mide();
+addEventListener('resize', mide); mide(); fx.hidden = true;
 function lanza(x, y, colores, n, fuerza, vida = 1) {
   if (quieto) n = Math.min(n, 12);
   for (let i = 0; i < n; i++) { const a = azar(0, 6.283), v = fuerza * azar(.25, 1); ps.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - fuerza * .35, c: colores[i % colores.length], s: azar(5, 11), g: azar(0, 6), w: azar(-9, 9), t: 0, d: vida * azar(.7, 1.3), r: i % 3 }); }
-  if (!fxOn) { fxOn = true; last = performance.now(); requestAnimationFrame(pinta); }
+  if (!fxOn) { fxOn = true; fx.hidden = false; last = performance.now(); requestAnimationFrame(pinta); }
 }
 let last = 0;
 function pinta(ahora) {
   const dt = Math.min(.05, (ahora - last) / 1000); last = ahora; cx.clearRect(0, 0, innerWidth, innerHeight);
   ps = ps.filter(p => (p.t += dt) < p.d && p.y < innerHeight + 30);
   for (const p of ps) { p.vy += 620 * dt; p.vx *= 1 - 1.5 * dt; p.vy *= 1 - 1.1 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.g += p.w * dt; cx.save(); cx.globalAlpha = Math.min(1, (p.d - p.t) * 2.5); cx.translate(p.x, p.y); cx.rotate(p.g); cx.fillStyle = p.c; if (p.r) cx.fillRect(-p.s / 2, -p.s / 2 * Math.cos(p.g * 1.7), p.s, p.s * Math.cos(p.g * 1.7)); else { cx.beginPath(); cx.arc(0, 0, p.s / 2, 0, 7); cx.fill(); } cx.restore(); }
-  if (ps.length) requestAnimationFrame(pinta); else { fxOn = false; cx.clearRect(0, 0, innerWidth, innerHeight); }
+  if (ps.length) requestAnimationFrame(pinta); else { fxOn = false; cx.clearRect(0, 0, innerWidth, innerHeight); fx.hidden = true; }
 }
 const TONOS = { 'niña': ['#f59dbf', '#fbd0e0', '#fffafc', '#e2658f', '#f3d49a'], 'niño': ['#85bdf0', '#cde5fa', '#fffafc', '#4590d6', '#f3d49a'] };
 
@@ -158,13 +158,15 @@ Escena.capa = t => {
   return l;
 };
 const FONDO = { 1: c3('#fbc4d6'), '-1': c3('#acd4f5') };
+let ladeo = 0, puesto = '', larga = false, vez = 0, previa = null;
 Escena.cuadro = inc => {
   const T = Escena.tinte, meta = tinta ? .78 : 0; if (tinta) [T[0], T[1], T[2]] = FONDO[tinta]; T[3] += (meta - T[3]) * (tinta ? .06 : .3);
-  if (!colu) return; const f = document.activeElement, fijo = f && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName) || colu.offsetHeight > 1700;
-  colu.style.transform = fijo ? '' : `perspective(1100px) rotateY(${(inc[0] * 3).toFixed(2)}deg) rotateX(${(inc[1] * 2.2).toFixed(2)}deg)`;
+  if (colu !== previa) { if (previa) previa.style.transform = ''; previa = colu; puesto = ''; vez = 0; } if (!colu) return; if (vez++ % 40 === 0) larga = colu.offsetHeight > 1700; const f = document.activeElement, fijo = larga || f && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName);
+  ladeo += ((fijo ? 0 : 1) - ladeo) * .12; if (fijo && ladeo < .02) ladeo = 0; // se endereza poco a poco, sin brinco
+  const n = ladeo ? `perspective(1100px) rotateY(${(inc[0] * 3 * ladeo).toFixed(2)}deg) rotateX(${(inc[1] * 2.2 * ladeo).toFixed(2)}deg)` : ''; if (n !== puesto) colu.style.transform = puesto = n;
 };
 function letras3d(el, partes) { let i = 0; el.setAttribute('aria-label', partes.map(p => p[1]).join('')); el.innerHTML = partes.map(([c, s]) => `<span aria-hidden="true" class="${c}">${[...s].map(x => x === ' ' ? ' ' : `<span class="l3" style="--i:${i++}">${x}</span>`).join('')}</span>`).join(''); }
-letras3d(document.querySelector('#inicio h1'), [['', '¿'], ['a', 'Niña'], ['', ' o '], ['o', 'niño'], ['', '?']]);
+letras3d(document.querySelector('#inicio h1'), [['', '¿'], ['a', 'Niña'], ['', ' o '], ['o', 'Niño'], ['', '?']]);
 document.addEventListener('click', e => { const o = e.target.closest('img.oso'); if (!o) return; const r = o.getBoundingClientRect(); Escena.salta(); lanza(r.left + r.width / 2, r.top + r.height * .6, ['#f59dbf', '#85bdf0', '#fffafc', '#f3d49a'], 26, 420, 1); campanas([784, 988, 1175]); });
 
 // ---------- voto ----------
@@ -288,7 +290,7 @@ function explota() {
   if (!R || actual !== 'revela') return; const { sexo } = R, r = $('sorpresa').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height * .38; pop(.6);
   for (let i = 0; i < 5; i++) setTimeout(() => { if (actual === 'revela') lanza(i ? azar(.1, .9) * innerWidth : x, i ? azar(.1, .45) * innerHeight : y, TONOS[sexo], i ? 70 : 170, i ? 640 : 980, i ? 1.9 : 2.3); }, i * 420);
   campanas([523, 659, 784, 1047, 1319, 1568]); setTimeout(() => campanas([784, 1047, 1319, 2093]), 900);
-  $('inflar').hidden = true; $('final').hidden = false; tinta = sexo === 'niña' ? 1 : -1; colu = $('final'); Escena.acomoda(); for (let i = 0; i < 5; i++) setTimeout(() => { if (actual === 'revela') Escena.salta(); }, 500 + i * 1300); $('revela').classList.add(sexo === 'niña' ? 'a' : 'o'); letras3d($("sera"), [['', '¡Es '], [sexo === 'niña' ? 'a' : 'o', sexo], ['', '!']]); $('sera').focus({ preventScroll: true });
+  $('inflar').hidden = true; $('final').hidden = false; tinta = sexo === 'niña' ? 1 : -1; colu = $('final'); Escena.acomoda(); for (let i = 0; i < 5; i++) setTimeout(() => { if (actual === 'revela') Escena.salta(); }, 500 + i * 1300); $('revela').classList.add(sexo === 'niña' ? 'a' : 'o'); letras3d($("sera"), [['', '¡Es '], [sexo === 'niña' ? 'a' : 'o', sexo], ['', '!']]); Escena.acomoda(); $('sera').focus({ preventScroll: true });
   const yo = mem.yo; $('atino').textContent = !yo.voto ? 'Ya te esperamos con todo el amor.' : yo.voto === sexo ? `¡Le atinaste, ${yo.nombre || 'invitado'}!` : `${yo.nombre || 'Invitado'}, esta vez la sorpresa ganó.`;
   $('b-noticia').hidden = $('b-ganadores').hidden = R.ensayo; $('b-noticia').href = whats(`🧸 ¡Es ${sexo}! Ya sabemos quién viene en camino.`);
   if (!quieto && !Escena.ok) $('lluvia').innerHTML = Array.from({ length: 11 }, (_, i) => { const d = azar(7, 13); return `<img src="img/globo-${sexo === 'niña' ? 'nina' : 'nino'}.webp?v=3" alt="" style="left:${i * 9 + azar(-4, 2)}%;width:${azar(54, 112)}px;animation-duration:${d}s;animation-delay:-${azar(0, d)}s;opacity:.92">`; }).join('');

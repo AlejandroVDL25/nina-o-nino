@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>¿Niña o niño?</title>
+<title>¿Niña o Niño?</title>
 <meta name="description" content="Juega, vota y descubre con nosotros quién viene en camino.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#bcd9f5">
-<meta property="og:title" content="¿Niña o niño?">
+<meta property="og:title" content="¿Niña o Niño?">
 <meta property="og:description" content="Viene un bebé en camino. Juega, vota y descubre con nosotros quién es.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="__SITIO__/img/portada.jpg?v=3">
+<meta property="og:image" content="__SITIO__/img/portada.jpg?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="img/globo-sorpresa.webp?v=3">
@@ -41,15 +41,15 @@ textarea{resize:vertical;line-height:1.4}label{display:block;font-weight:600}lab
 /* escena 3D */
 #mar{position:fixed;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s;pointer-events:none}.d3 #mar{opacity:1}
 #guir3d{position:absolute;left:0;top:0;width:100%;height:calc(100% + 34px);opacity:0}.d3 #guir3d{opacity:1}.d3 .guirnalda{background-image:none!important;filter:none!important}
-.oso3d{position:absolute;pointer-events:none}.d3 img.oso,.d3 .eleccion img,.d3 #sorpresa img{opacity:0!important}img.oso{cursor:pointer}
+.oso3d{position:absolute;pointer-events:none}.d3 img.oso,.d3 .eleccion img,.d3 #sorpresa img{opacity:0!important}img.oso{cursor:pointer}.d3 img.oso{filter:none!important}
 .d3 #revela.a,.d3 #revela.o{background:none}
 /* cada pantalla entra girando, como una tarjeta de verdad */
-.columna>*{animation:entra .62s cubic-bezier(.2,.85,.25,1.08) both}.columna>:nth-child(2){animation-delay:.07s}.columna>:nth-child(3){animation-delay:.14s}.columna>:nth-child(4){animation-delay:.21s}.columna>:nth-child(n+5){animation-delay:.28s}
+.columna>*{animation:entra .62s cubic-bezier(.2,.85,.25,1.08) backwards}.columna>:nth-child(2){animation-delay:.07s}.columna>:nth-child(3){animation-delay:.14s}.columna>:nth-child(4){animation-delay:.21s}.columna>:nth-child(n+5){animation-delay:.28s}
 @keyframes entra{from{opacity:0;transform:perspective(900px) translateY(54px) rotateX(-26deg) scale(.95)}}
 .boton{position:relative;overflow:hidden}.boton::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.42) 50%,transparent 58%);transform:translateX(-110%);animation:brillo 5.5s ease-in-out infinite;pointer-events:none}.boton:disabled::after{display:none}
 @keyframes brillo{0%,62%{transform:translateX(-110%)}92%,100%{transform:translateX(110%)}}
-.l3{display:inline-block;transform-origin:50% 90%;animation:onda 3.4s ease-in-out infinite;animation-delay:calc(var(--i)*.13s)}
-@keyframes onda{0%,55%,100%{transform:none}22%{transform:perspective(320px) translateY(-9px) rotateX(20deg) rotateZ(-3deg)}38%{transform:perspective(320px) translateY(2px) rotateX(-8deg)}}
+.l3{display:inline-block;transform-origin:50% 90%;animation:onda 7.5s ease-in-out infinite;animation-delay:calc(var(--i)*.13s)}
+@keyframes onda{0%,26%,100%{transform:none}10%{transform:perspective(320px) translateY(-9px) rotateX(20deg) rotateZ(-3deg)}18%{transform:perspective(320px) translateY(2px) rotateX(-8deg)}}
 h1 .a{text-shadow:0 1px 0 #96234f,0 2px 0 #96234f,0 3px 0 #861e46,0 4px 0 #861e46,0 9px 12px rgba(120,30,70,.30)}h1 .o{text-shadow:0 1px 0 #184e82,0 2px 0 #184e82,0 3px 0 #144472,0 4px 0 #144472,0 9px 12px rgba(20,60,110,.30)}
 .dos svg{animation:mece 3.2s ease-in-out infinite alternate}.dos button+button svg{animation-delay:-1.6s}@keyframes mece{from{transform:perspective(400px) translateY(2px) rotateY(-16deg) rotateZ(-2deg)}to{transform:perspective(400px) translateY(-4px) rotateY(16deg) rotateZ(2deg)}}
 .valores img{animation:mece 2.8s ease-in-out infinite alternate}.valores span:nth-child(2) img{animation-delay:-.9s}.valores span:nth-child(3) img{animation-delay:-1.9s}
@@ -86,7 +86,7 @@ h1 .a{text-shadow:0 1px 0 #96234f,0 2px 0 #96234f,0 3px 0 #861e46,0 4px 0 #861e4
 <main>
 <section class="pantalla" id="inicio">
   <div class="columna">
-    <h1 class="centro">¿<span class="a">Niña</span> o <span class="o">niño</span>?</h1>
+    <h1 class="centro">¿<span class="a">Niña</span> o <span class="o">Niño</span>?</h1>
     <p class="lema centro">Juega, vota y descubre con nosotros quién viene en camino.</p>
     <form class="tarjeta sentado" id="f-inicio">
       <img class="oso late" src="img/oso0.webp?v=3" alt="Osito de peluche que abraza un corazón tejido">
