@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>¿Niña o niño?</title>
+<meta name="description" content="Juega, vota y descubre con nosotros quién viene en camino.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#c3e1ea">
+<meta property="og:title" content="¿Niña o niño?">
+<meta property="og:description" content="Viene un bebé en camino. Juega, vota y descubre con nosotros quién es.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="__SITIO__/img/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="img/globo-sorpresa.webp">
+<style>
+@font-face{font-family:Fredoka;font-weight:400;font-display:swap;src:url(letras/fredoka-latin-400-normal.woff2)}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(letras/fredoka-latin-600-normal.woff2)}
+@font-face{font-family:Caveat;font-weight:700;font-display:swap;src:url(letras/caveat-latin-700-normal.woff2)}
+:root{--tinta:#3a2f28;--papel:#fffaf1;--arena:#eadcc6;--mar:#17616b;--nina:#efa48d;--nina2:#9c3f27;--nino:#8dbbd4;--nino2:#1d5674;--salvia:#dfe6d5;--linea:#dccbb0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--tinta);background:#c3e1ea;color-scheme:light;font:400 17px/1.5 Fredoka,"Trebuchet MS",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}h1,h2{font-weight:600;line-height:1.05;text-wrap:balance}h1{font-size:clamp(42px,12vw,68px)}h2{font-size:clamp(28px,7.4vw,40px)}
+button,input,textarea,select{font:inherit;color:inherit}button,.boton{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--mar);outline-offset:3px}
+[hidden]{display:none!important}
+.fondo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.boton{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:12px 20px;border:0;border-radius:999px;background:var(--mar);color:#fff;font-weight:600;font-size:19px;text-decoration:none;text-align:center;box-shadow:0 5px 0 #0d434b}
+.boton:active{transform:translateY(4px);box-shadow:0 1px 0 #0d434b}.boton:disabled{background:#b9b1a4;box-shadow:0 5px 0 #978f82;cursor:default}
+.boton.claro{background:var(--papel);color:var(--mar);box-shadow:0 0 0 2px var(--mar) inset}
+.liga{border:0;background:none;color:var(--mar);font-weight:600;min-height:44px;padding:8px 12px;text-decoration:underline;text-underline-offset:4px}
+input,textarea,select{width:100%;min-height:52px;padding:12px 16px;border:2px solid var(--linea);border-radius:16px;background:#fff;font-size:18px}
+textarea{resize:vertical;line-height:1.4}label{display:block;font-weight:600}label>span{display:block;margin-bottom:6px}
+.pantalla{position:fixed;inset:0;overflow-y:auto;display:grid;align-content:start;justify-items:center;padding:calc(clamp(128px,20vh,190px) + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.columna{width:100%;max-width:460px;display:grid;gap:16px}
+.tarjeta{background:var(--papel);border-radius:22px;padding:22px;box-shadow:0 16px 34px rgba(58,47,40,.22);display:grid;gap:14px}
+.nota{font-size:15px;color:#63554a}.centro{text-align:center}.error{color:var(--nina2);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<noscript><p style="position:fixed;z-index:20;inset:auto 16px 16px;background:#fffaf1;padding:16px;border-radius:16px">Este juego necesita JavaScript activado en el navegador.</p></noscript>
+<img class="fondo" src="img/playa.jpg" alt="">
+
+<style>
+.guirnalda{position:fixed;z-index:3;left:0;right:0;top:0;height:clamp(118px,18vh,176px);background:url(img/guirnalda.webp) 50% 100%/auto 122% repeat-x;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(58,47,40,.18))}
+.barra{position:fixed;z-index:6;top:calc(8px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none}
+.barra button{pointer-events:auto;width:46px;height:46px;border:0;border-radius:50%;background:var(--papel);box-shadow:0 3px 10px rgba(58,47,40,.28);display:grid;place-items:center}
+.barra svg{width:24px;height:24px;fill:none;stroke:var(--tinta);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none}
+</style>
+<div class="guirnalda" id="guirnalda"></div>
+<div class="barra">
+  <button id="atras" aria-label="Volver" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><i></i>
+  <button id="sonido" aria-label="Sonido" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path id="ondas" d="M16.5 9a4 4 0 010 6M19 6.500a8 8 0 010 11"/></svg></button>
+</div>
+
+<style>
+#inicio .columna{gap:6px}#inicio .lema{text-wrap:balance;font-size:19px;line-height:1.35;max-width:22em;margin-inline:auto}
+.sentado{position:relative;padding-top:36px;margin-top:clamp(132px,23vh,210px)}
+.sentado .oso{position:absolute;left:50%;bottom:calc(100% - 26px);width:clamp(140px,24vh,216px);transform:translateX(-50%);filter:drop-shadow(0 8px 8px rgba(58,47,40,.25))}
+.oso{display:block;aspect-ratio:520/575}
+.pie{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px}.pie .liga{background:var(--papel);border-radius:999px;padding:8px 18px;text-decoration:none;box-shadow:0 4px 12px rgba(58,47,40,.18)}
+</style>
+<main>
+<section class="pantalla" id="inicio">
+  <div class="columna">
+    <h1 class="centro">¿Niña o niño?</h1>
+    <p class="lema centro">Juega, vota y descubre con nosotros quién viene en camino.</p>
+    <form class="tarjeta sentado" id="f-inicio">
+      <img class="oso late" src="img/oso0.webp" alt="Osito de peluche que abraza un corazón tejido">
+      <label for="nombre"><span>¿Cómo te llamas?</span><input id="nombre" maxlength="28" autocomplete="off" placeholder="Ejemplo: Tía Lupe" required></label>
+      <button class="boton">Empezar a jugar</button>
+      <button type="button" class="liga" id="b-miboleto" hidden>Ver mi boleto</button>
+    </form>
+    <div class="pie">
+      <button class="liga" data-ir="codigo">Ya tengo el código secreto</button>
+      <button class="liga" data-ir="marcador">Ver el marcador</button>
+      <button class="liga" data-ir="papas" id="b-papas" hidden>Panel de los papás</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.puntos{display:flex;gap:8px;justify-content:center}.puntos i{width:34px;height:8px;border-radius:9px;background:var(--linea)}.puntos i.ya{background:var(--mar)}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dos button{border:2px solid var(--linea);background:#fff;border-radius:20px;padding:14px 10px 16px;display:grid;gap:8px;justify-items:center;align-content:start;font-weight:600;line-height:1.2;font-size:18px}
+.dos button:hover{border-color:var(--mar)}.dos button:active{background:var(--salvia)}
+.dos svg{width:100%;max-width:116px;height:auto}
+.duelo{display:flex;height:46px;border-radius:999px;overflow:hidden;background:var(--linea);font-weight:600}
+.duelo i{font-style:normal;display:flex;align-items:center;padding:0 16px;white-space:nowrap;transition:width .6s}
+.duelo .a{background:var(--nina);color:#4a1a0c}.duelo .o{background:var(--nino);color:#0d3247;justify-content:flex-end;flex:1}
+</style>
+<section class="pantalla" id="pistas" hidden>
+  <div class="columna">
+    <h2 class="centro">Las pistas de la abuela</h2>
+    <div class="tarjeta" id="pista">
+      <div class="puntos" id="avance" role="img"></div>
+      <p id="pregunta" class="centro" style="font-size:22px;line-height:1.25;font-weight:600;min-height:3.7em;display:grid;place-items:center"></p>
+      <div class="dos" id="opciones"></div>
+      <p class="nota centro">Contesta lo que te imagines.</p>
+    </div>
+    <div class="tarjeta sentado" id="sabia" hidden>
+      <img class="oso late" src="img/oso0.webp" alt="">
+      <p class="centro" id="dice" style="font-size:24px;line-height:1.2;font-weight:600"></p>
+      <div class="duelo" id="duelo-pistas"></div>
+      <p class="nota centro">Son creencias populares, solo para divertirse. Tu voto lo decides tú.</p>
+      <button class="boton" data-ir="globos">Ahora, a reventar globos</button>
+    </div>
+  </div>
+</section>
+
+<style>
+#globos{overflow:hidden;touch-action:none;padding:0;display:block;user-select:none;-webkit-user-select:none}
+#cielo{position:absolute;inset:0;overflow:hidden}
+#cielo img{position:absolute;left:0;top:0;will-change:transform;pointer-events:none;-webkit-user-drag:none}
+.tablero{position:absolute;z-index:5;left:50%;top:calc(clamp(118px,18vh,176px) + 8px);transform:translateX(-50%);width:min(420px,calc(100% - 32px));background:var(--papel);border-radius:20px;padding:10px 16px 14px;box-shadow:0 8px 20px rgba(58,47,40,.22);pointer-events:none}
+.tablero div{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}.tablero b{font-size:32px;font-variant-numeric:tabular-nums;line-height:1.1}
+.tablero .tiempo{display:block;height:10px;border-radius:9px;background:var(--linea);overflow:hidden;margin-top:6px}.tiempo i{display:block;height:100%;background:var(--mar);border-radius:9px;transform-origin:0 50%}
+.aviso{position:absolute;z-index:7;inset:auto 16px max(8vh,28px);margin:auto;max-width:440px}
+.valores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;font-weight:600}.valores img{height:62px;display:block;margin:0 auto 4px}
+</style>
+<section class="pantalla" id="globos" hidden>
+  <div id="cielo"></div>
+  <div class="tablero"><div><span><b id="puntos">0</b> puntos</span><span><b id="seg">20</b> s</span></div><div class="tiempo"><i id="tiempo"></i></div></div>
+  <div class="tarjeta aviso" id="g-antes">
+    <h2 class="centro">Revienta globos</h2>
+    <div class="valores"><span><img src="img/g-crema.webp" alt="">Grande<br>5 puntos</span><span><img src="img/g-salvia.webp" alt="" style="height:44px;margin-top:18px">Chico<br>10 puntos</span><span><img src="img/g-oro.webp" alt="" style="height:44px;margin-top:18px">Dorado<br>25 puntos</span></div>
+    <p class="nota centro">Tienes 20 segundos. Los puntos deciden si hay empate.</p>
+    <button class="boton" id="g-empezar">Empezar</button>
+  </div>
+  <div class="tarjeta aviso" id="g-despues" hidden>
+    <h2 class="centro" id="g-total"></h2><p class="centro" id="g-detalle"></p>
+    <button class="boton" data-ir="voto">Elegir mi globo</button>
+    <button class="liga" id="g-otra">Jugar otra vez</button>
+  </div>
+</section>
+
+<style>
+.eleccion{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.eleccion button{border:0;background:none;padding:0;display:grid;justify-items:center;gap:2px;transition:transform .35s,opacity .35s;border-radius:24px}
+.eleccion img{width:100%;max-width:200px;animation:flota 3.6s ease-in-out infinite alternate;filter:drop-shadow(0 12px 12px rgba(58,47,40,.22))}
+.eleccion button+button img{animation-delay:-1.8s}
+.eleccion span{font-size:28px;font-weight:600;background:var(--papel);border-radius:999px;padding:4px 24px;margin-top:-34px;position:relative;box-shadow:0 4px 12px rgba(58,47,40,.2)}
+.eleccion [aria-checked=true]{transform:scale(1.07)}.eleccion [aria-checked=true] span{background:var(--tinta);color:#fff}
+.eleccion.hay [aria-checked=false]{opacity:.55;transform:scale(.88)}
+@keyframes flota{from{transform:translateY(-6px) rotate(-2deg)}to{transform:translateY(8px) rotate(2deg)}}
+</style>
+<section class="pantalla" id="voto" hidden>
+  <div class="columna">
+    <h2 class="centro">¿Quién crees que viene?</h2>
+    <div class="eleccion" id="eleccion" role="radiogroup" aria-label="Tu voto">
+      <button role="radio" aria-checked="false" data-v="niña"><img src="img/globo-nina.webp" alt=""><span>Niña</span></button>
+      <button role="radio" aria-checked="false" data-v="niño"><img src="img/globo-nino.webp" alt=""><span>Niño</span></button>
+    </div>
+    <button class="boton" id="b-votar" disabled>Toca un globo</button>
+  </div>
+</section>
+
+<style>
+input[type=range]{padding:0;border:0;min-height:44px;background:none;accent-color:var(--mar)}
+.fila{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+</style>
+<section class="pantalla" id="extras" hidden>
+  <div class="columna">
+    <h2 class="centro">Afina tu predicción</h2>
+    <form class="tarjeta" id="f-extras">
+      <label for="fecha"><span>¿Qué día nacerá?</span><input id="fecha" type="date" min="2027-01-01" max="2027-12-31"></label>
+      <label for="peso"><span class="fila">¿Cuánto pesará? <output id="peso-v" for="peso">Mueve la barra</output></span><input id="peso" type="range" min="2" max="5" step="0.1" value="3.2"></label>
+      <label for="mensaje"><span>Un mensaje para el bebé</span><textarea id="mensaje" rows="3" maxlength="140" placeholder="Te esperamos con mucho amor"></textarea></label>
+      <button class="boton">Ver mi boleto</button>
+      <button type="button" class="liga" id="b-saltar">Saltar este paso</button>
+    </form>
+  </div>
+</section>
+
+<style>
+.envio{justify-self:center;background:var(--papel);border-radius:999px;padding:8px 20px;font-weight:600;text-align:center;box-shadow:0 4px 12px rgba(58,47,40,.18)}.envio.mal{color:var(--nina2);border-radius:18px}.envio.bien{color:var(--mar)}
+.boleto{position:relative;background:var(--papel);border-radius:22px;box-shadow:0 16px 34px rgba(58,47,40,.25);overflow:hidden}
+.boleto header{padding:18px 22px 16px;color:#4a1a0c;background:var(--nina)}.boleto.o header{color:#0d3247;background:var(--nino)}
+.boleto header strong{display:block;font-size:clamp(38px,11vw,52px);line-height:1;font-weight:600}
+.boleto dl{margin:0;padding:18px 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;border-top:3px dashed var(--linea)}
+.boleto dt{font-size:15px;color:#63554a}.boleto dd{margin:0;font-weight:600;overflow-wrap:anywhere}.boleto .todo{grid-column:1/-1}.boleto .todo dd{font:700 27px/1.15 Caveat,cursive}
+.boleto img{position:absolute;right:6px;top:4px;width:112px}
+</style>
+<section class="pantalla" id="boleto" hidden>
+  <div class="columna">
+    <p class="envio" id="envio" role="status"></p>
+    <article class="boleto" id="ticket"></article>
+    <button class="boton" data-ir="marcador">Ver marcador en vivo</button>
+    <a class="boton claro" id="b-whats" target="_blank" rel="noopener">Presumir mi voto en WhatsApp</a>
+    <div class="pie"><button class="liga" data-ir="voto">Cambiar mi voto</button><button class="liga" id="b-otra">Que juegue otra persona aquí</button></div>
+  </div>
+</section>
+
+<style>
+#clave{text-transform:uppercase;text-align:center;font-size:26px;font-weight:600;letter-spacing:.04em;min-height:64px}
+</style>
+<section class="pantalla" id="codigo" hidden>
+  <div class="columna">
+    <h2 class="centro">Llegó el momento</h2>
+    <form class="tarjeta sentado" id="f-codigo">
+      <img class="oso late" src="img/oso0.webp" alt="">
+      <label for="clave"><span>Escribe el código secreto</span><input id="clave" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="OSITO-0000AA"></label>
+      <p class="error centro" id="e-codigo" role="alert" hidden>Ese código no coincide. Revisa cada letra y número.</p>
+      <button class="boton">Descubrir</button>
+    </form>
+  </div>
+</section>
+
+<style>
+#revela{overflow:hidden;align-content:center;padding-top:calc(clamp(118px,18vh,176px) + 8px);transition:background-color .8s}
+#revela.a{background:rgba(247,196,178,.82)}#revela.o{background:rgba(170,208,228,.82)}
+#sorpresa{border:0;background:none;padding:0;height:min(56vh,520px);display:grid;place-items:center;width:100%;touch-action:manipulation}
+#sorpresa img{height:100%;transform-origin:50% 40%;transition:transform .18s cubic-bezier(.3,1.7,.5,1);filter:drop-shadow(0 16px 18px rgba(58,47,40,.25))}
+#sorpresa.tiembla img{animation:tiembla .09s linear infinite}
+@keyframes tiembla{0%{translate:-4px 2px}50%{translate:4px -2px}100%{translate:-3px -2px}}
+#final h1{font-size:clamp(58px,17vw,112px)}#final .oso{width:min(56vw,30vh,280px);margin:auto}
+#final{justify-items:center;text-align:center}
+#lluvia{position:fixed;inset:0;overflow:hidden;pointer-events:none}#lluvia img{position:absolute;bottom:-260px;animation:sube linear infinite}
+@keyframes sube{to{transform:translateY(calc(-100vh - 320px)) rotate(8deg)}}
+.ensayo{position:relative;background:var(--tinta);color:#fff;border-radius:999px;padding:6px 18px;font-weight:600;font-size:15px}
+</style>
+<section class="pantalla" id="revela" hidden>
+  <div id="lluvia"></div>
+  <p class="ensayo" id="ensayo" hidden>Ensayo: este resultado es al azar</p>
+  <div class="columna" id="inflar">
+    <h2 class="centro" id="orden" aria-live="polite">Toca el globo para inflarlo</h2>
+    <button id="sorpresa" aria-label="Inflar el globo sorpresa"><img src="img/globo-sorpresa.webp" alt=""></button>
+  </div>
+  <div class="columna" id="final" hidden style="position:relative">
+    <h1 id="sera" tabindex="-1" style="outline:0"></h1>
+    <img class="oso late" src="img/oso0.webp" alt="">
+    <p id="atino" style="font-size:21px;line-height:1.3;font-weight:600"></p>
+    <a class="boton" id="b-noticia" target="_blank" rel="noopener">Compartir la noticia</a>
+    <button class="boton claro" id="b-ganadores" data-ir="marcador">Ver quién ganó</button>
+    <button class="liga" id="b-repetir" style="color:var(--tinta)">Ver otra vez</button>
+  </div>
+</section>
+
+<style>
+.pestanas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--papel);border-radius:999px;padding:5px;box-shadow:0 6px 16px rgba(58,47,40,.18)}
+.pestanas button{border:0;background:none;border-radius:999px;min-height:46px;font-weight:600}.pestanas [aria-selected=true]{background:var(--tinta);color:#fff}
+.grande{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;font-weight:600}.grande b{display:block;font-size:64px;line-height:1;font-variant-numeric:tabular-nums}.grande .a b{color:var(--nina2)}.grande .o b{color:var(--nino2)}
+.lista{list-style:none;margin:0;padding:0}.lista li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--linea)}.lista.quita li{grid-template-columns:minmax(0,1fr) auto 44px;padding:8px 0}
+.lista strong{overflow-wrap:anywhere;line-height:1.2;display:block}.lista small{font-size:14px;color:#63554a;overflow-wrap:anywhere;display:block}
+.vivo{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;color:#63554a}.vivo.si::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--mar);animation:late 1.8s ease-in-out infinite}@keyframes late{50%{opacity:.25}}
+.voto{border-radius:999px;padding:3px 14px;font-weight:600;background:var(--nina);color:#4a1a0c}.voto.o{background:var(--nino);color:#0d3247}
+.lista button{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;color:#63554a}
+.clave{font-size:clamp(30px,9vw,40px);font-weight:600;text-align:center;background:var(--salvia);border-radius:18px;padding:16px 8px}
+details summary{cursor:pointer;font-weight:600;color:var(--mar);min-height:44px;display:flex;align-items:center}details form{display:grid;gap:10px}
+.eleccion2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.eleccion2 label{position:relative}.eleccion2 input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.eleccion2 span{display:grid;place-items:center;min-height:60px;border:2px solid var(--linea);border-radius:18px;background:#fff;margin:0;font-size:19px}.eleccion2 :checked+span{border-color:var(--tinta);background:var(--tinta);color:#fff}.eleccion2 :focus-visible+span{outline:3px solid var(--mar);outline-offset:3px}
+</style>
+<section class="pantalla" id="papas" hidden>
+  <div class="columna">
+    <h2 class="centro">Panel de los papás</h2>
+    <div class="pestanas" role="tablist"><button role="tab" data-tab="invitar">Invitar</button><button role="tab" data-tab="votos">Votos</button><button role="tab" data-tab="secreto">Secreto</button></div>
+
+    <div class="tarjeta" id="t-invitar">
+      <p><strong>Manda el juego al grupo familiar.</strong> Cada quien juega en su celular y su voto llega solo al marcador.</p>
+      <a class="boton" id="b-invitar" target="_blank" rel="noopener">Invitar por WhatsApp</a>
+      <button class="liga" id="b-copinv">Copiar invitación</button>
+      <p class="nota">Los invitados ven los nombres, los votos y los puntos. Las fechas, los pesos y los mensajes para el bebé solo salen en este panel.</p>
+    </div>
+
+    <div class="tarjeta" id="t-votos" hidden>
+      <div class="grande"><span class="a"><b data-n="a">0</b>Niña</span><span class="o"><b data-n="o">0</b>Niño</span></div>
+      <div class="duelo" data-duelo></div>
+      <p class="vivo" data-vivo role="status"></p>
+      <button class="boton" id="b-cerrar">Cerrar votación</button>
+      <p class="nota centro" id="n-cerrar"></p>
+      <div><p data-titulo style="font-weight:600;padding-bottom:6px"></p><ol class="lista quita" data-lista></ol></div>
+      <a class="boton claro" id="b-marcador" target="_blank" rel="noopener">Compartir marcador</a>
+      <details><summary>Agregar un voto a mano</summary><form id="f-mano"><label for="m-nombre"><span>Nombre</span><input id="m-nombre" maxlength="28" autocomplete="off" required></label><label for="m-voto"><span>Voto</span><select id="m-voto"><option value="niña">Niña</option><option value="niño">Niño</option></select></label><button class="boton claro">Agregar voto</button></form></details>
+      <details id="d-vaciar"><summary>Empezar de cero</summary><form id="f-vaciar"><p class="nota">Borra todos los votos para siempre. Úsalo después de sus pruebas, antes de invitar a la familia.</p><button class="boton claro" id="b-vaciar">Borrar todos los votos</button></form></details>
+    </div>
+
+    <div class="tarjeta" id="t-secreto" hidden>
+      <p><strong>Elijan a un guardián:</strong> la única persona que sabrá el resultado antes de tiempo. Mándenle su enlace y no lo abran ustedes.</p>
+      <a class="boton" id="b-mandag" target="_blank" rel="noopener">Mandar enlace al guardián</a>
+      <p>El guardián recibe un código que no delata la respuesta. A la hora de la revelación lo manda al grupo y todos lo escriben en el juego.</p>
+      <button class="boton claro" id="b-ensayo">Hacer un ensayo</button>
+      <p class="nota">El ensayo muestra la revelación con un resultado al azar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pantalla" id="marcador" hidden>
+  <div class="columna">
+    <h2 class="centro">Marcador en vivo</h2>
+    <div class="tarjeta">
+      <div class="grande"><span class="a"><b data-n="a">0</b>Niña</span><span class="o"><b data-n="o">0</b>Niño</span></div>
+      <div class="duelo" data-duelo></div>
+      <p class="vivo" data-vivo role="status"></p>
+      <div><p data-titulo style="font-weight:600;padding-bottom:6px"></p><ol class="lista" data-lista></ol></div>
+    </div>
+    <button class="boton" id="b-jugar" data-ir="inicio">Jugar y votar</button>
+    <div class="pie"><button class="liga" data-ir="codigo">Ya tengo el código secreto</button></div>
+  </div>
+</section>
+
+<section class="pantalla" id="guardian" hidden>
+  <div class="columna">
+    <h2 class="centro">Guardián del secreto</h2>
+    <div class="tarjeta">
+      <p><strong>Esta parte es para la única persona que ya sabe el resultado.</strong> Si eres mamá o papá y quieres sorpresa, cierra esta página.</p>
+      <button class="boton" id="b-guardian">Soy el guardián</button>
+      <form id="f-secreto" hidden style="display:grid;gap:14px">
+        <div class="eleccion2" role="radiogroup" aria-label="Resultado"><label><input type="radio" name="res" value="niña" required><span>Es niña</span></label><label><input type="radio" name="res" value="niño"><span>Es niño</span></label></div>
+        <button class="boton">Crear código secreto</button>
+      </form>
+      <div id="listo" hidden style="display:grid;gap:14px">
+        <p class="clave" id="v-clave"></p>
+        <p>El código no delata la respuesta. Guárdalo y mándalo al grupo solo a la hora de la revelación. Si lo pierdes, crea otro: también funciona.</p>
+        <a class="boton" id="b-clave" target="_blank" rel="noopener">Mandar código por WhatsApp</a>
+        <button class="liga" id="b-copclave">Copiar código</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<canvas id="fx"></canvas>
+<p id="aviso" role="status" style="position:fixed;z-index:12;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tinta);color:#fff;border-radius:999px;padding:12px 22px;font-weight:600;width:max-content;max-width:calc(100% - 32px)" hidden></p>
+<script src="juego.js"></script>
+</body>
+</html>
