@@ -11,7 +11,9 @@ const azar = (a, b) => a + Math.random() * (b - a);
 const LLAVE = 'nina-o-nino-vivo';
 let mem = { yo: {}, cola: {}, sonido: true };
 try { mem = Object.assign(mem, JSON.parse(localStorage.getItem(LLAVE) || '{}')); } catch {}
+const PRUEBAS = 1; // al subir este número, cada celular olvida el resultado de las pruebas; los votos no se tocan
 const guarda = () => { try { localStorage.setItem(LLAVE, JSON.stringify(mem)); } catch {} };
+if (mem.pruebas !== PRUEBAS) { delete mem.fue; delete mem.todos; mem.pruebas = PRUEBAS; guarda(); }
 const enlace = () => location.origin + '/';
 const whats = t => 'https://wa.me/?text=' + encodeURIComponent(t);
 
@@ -251,12 +253,13 @@ addEventListener('pointerdown', () => { const dormido = Date.now() - desde > DES
 
 function pintaMarcador() {
   if (actual !== 'marcador' && actual !== 'papas') return;
-  const s = $(actual), de = x => s.querySelector(x), gana = mem.fue || '', panel = actual === 'papas', [a, o] = suma(M.votos), carga = M.rev < 0;
+  const s = $(actual), de = x => s.querySelector(x), gana = mem.fue && !mem.todos ? mem.fue : '', panel = actual === 'papas', [a, o] = suma(M.votos), carga = M.rev < 0;
   for (const [k, v] of [['a', a], ['o', o]]) { const b = de(`[data-n=${k}]`); if (b.textContent !== String(v)) { b.textContent = v; b.classList.remove('salta'); void b.offsetWidth; b.classList.add('salta'); } } duelo(de('[data-duelo]'), a, o);
   const l = M.votos.filter(v => !gana || v.v === gana); if (gana) l.sort((x, y) => y.p - x.p);
   const viva = de('[data-vivo]'); viva.className = 'vivo' + (carga || falla || M.cerrado ? '' : ' si');
   viva.textContent = falla ? 'Sin conexión. Vuelvo a intentar en unos segundos.' : carga ? 'Cargando votos…' : M.cerrado ? 'La votación ya cerró' : Date.now() - desde > DESCANSA ? 'En pausa. Toca la pantalla para seguir.' : 'Se actualiza solo';
   de('[data-titulo]').textContent = carga ? '' : !M.votos.length ? 'Todavía no hay votos. ¡Puede ser el primero!' : gana ? (l.length ? `¡Es ${gana}! ${l.length === 1 ? 'Acertó 1 persona' : `Acertaron ${l.length}`}:` : `¡Es ${gana}! Nadie acertó.`) : `${M.votos.length} ${M.votos.length === 1 ? 'voto' : 'votos'}`;
+  const vista = de('[data-vista]'); vista.hidden = !mem.fue || !M.votos.length; vista.textContent = mem.todos ? 'Ver quién acertó' : 'Ver todos los votos';
   const rep = {}; if (panel) for (const v of M.votos) rep[clave(v.n)] = (rep[clave(v.n)] || 0) + 1;
   de('[data-lista]').innerHTML = l.map((v, i) => {
     const t = panel && P?.find(x => x.k === v.k), extra = [`${v.p} puntos`, t && dia(t.fecha) && `nacerá el ${dia(t.fecha)}`, t?.peso && `${esc(t.peso)} kg`, rep[clave(v.n)] > 1 && 'nombre repetido'].filter(Boolean).join(' · ');
@@ -269,12 +272,14 @@ function pintaMarcador() {
   $('b-marcador').href = whats(gana && l.length ? `🧸 ¡Es ${gana}! Ganó ${l[0].n} con ${l[0].p} puntos.\nTambién acertaron: ${l.slice(1).map(v => v.n).join(', ') || 'nadie más'}.` : `🧸 Así va la votación:\nNiña: ${a}\nNiño: ${o}\n¿Ya votaste? ${enlace()}`);
 }
 
+document.addEventListener('click', e => { if (!e.target.closest('[data-vista]')) return; mem.todos = !mem.todos; guarda(); pintaMarcador(); });
+
 // ---------- código secreto: OSITO + 4 números + 2 letras de control ----------
 const ABC = 'ACDEFHJKLMNPRTUVWXY', mezcla = n => { let h = (n * 7919 + 104729) % 99991; h = (h * 31 + 17) % 99991; return h; };
 const letras = n => { const h = mezcla(n) >> 1; return ABC[h % ABC.length] + ABC[(h / ABC.length | 0) % ABC.length]; };
 function creaCodigo(sexo) { let n; do n = azar(1000, 10000) | 0; while (mezcla(n) % 2 !== (sexo === 'niña' ? 1 : 0)); return `OSITO-${n}${letras(n)}`; }
 function leeCodigo(t) { const m = String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '').match(/^(?:OSITO)?(\d{4})([A-Z]{2})$/); return m && letras(+m[1]) === m[2] ? (mezcla(+m[1]) % 2 ? 'niña' : 'niño') : ''; }
-$('f-codigo').onsubmit = e => { e.preventDefault(); const s = leeCodigo($('clave').value); $('e-codigo').hidden = !!s; if (s) { mem.fue = s; guarda(); revelar(s); } };
+$('f-codigo').onsubmit = e => { e.preventDefault(); const s = leeCodigo($('clave').value); $('e-codigo').hidden = !!s; if (s) { mem.fue = s; mem.todos = false; guarda(); revelar(s); } };
 
 // ---------- revelación ----------
 let R = null; const TOQUES = 12;
@@ -325,7 +330,7 @@ $('b-ensayo').onclick = () => revelar(Math.random() < .5 ? 'niña' : 'niño', tr
 function porHash() {
   const h = decodeURIComponent(location.hash.slice(1)), m = h.match(/^papas-([a-z0-9]{16,64})$/);
   if (m) { mem.clave = m[1]; guarda(); history.replaceState(null, '', location.pathname); pest = 'votos'; ir('papas'); return true; }
-  if (/^osito-/i.test(h) && leeCodigo(h)) { mem.fue = leeCodigo(h); guarda(); revelar(mem.fue); return true; }
+  if (/^osito-/i.test(h) && leeCodigo(h)) { mem.fue = leeCodigo(h); mem.todos = false; guarda(); history.replaceState(null, '', location.pathname); revelar(mem.fue); return true; }
   if (/^(papas|codigo|marcador|guardian)$/.test(h)) { ir(h); return true; }
 }
 addEventListener('hashchange', porHash);
